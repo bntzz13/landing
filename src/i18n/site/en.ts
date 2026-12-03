@@ -32,6 +32,10 @@ const en: SiteDictionary = {
       title: "Privacy and prototype status | ANTEBIC",
       description: "Information about data handling in this preliminary version of the ANTEBIC website.",
     },
+    legal: {
+      title: "Legal notice | ANTEBIC",
+      description: "Identification details of the owner of the ANTEBIC website and terms of use.",
+    },
   },
 
   common: {
@@ -346,12 +350,29 @@ const en: SiteDictionary = {
     ],
   },
 
+  legal: {
+    eyebrow: "Legal",
+    title: "Legal notice",
+    ownerTitle: "Website owner",
+    ownerIntro: "In compliance with article 10 of Spanish Law 34/2002 on information society services and electronic commerce (LSSI-CE), the details of the owner of this website are as follows:",
+    fields: { name: "Owner", nameCompany: "Company name", taxId: "Tax ID (NIF)", taxIdCompany: "Tax ID (CIF)", address: "Address", email: "Email", phone: "Phone", registry: "Registration details" },
+    sections: [
+      { title: "Purpose", text: "This website presents ANTEBIC's services and offers a demo of the ANTEBIC Operations panel with fictitious data. Accessing and browsing the site implies acceptance of this legal notice." },
+      { title: "Use of the site", text: "Users agree to make appropriate use of the site and its content, not to enter real or confidential information in the demo, and not to use the site for unlawful purposes or in ways that harm third parties." },
+      { title: "Intellectual and industrial property", text: "The texts, design, logo and code of this site belong to its owner or are used with permission. Reproduction or distribution without prior consent is not permitted, except for personal and private use." },
+      { title: "Liability", text: "The owner strives to keep the information accurate and up to date but does not guarantee it is error-free or that the site is always available. The demo is illustrative and does not constitute a contracted service." },
+      { title: "Data protection", text: "The processing of data sent through the contact form is described on the privacy page." },
+      { title: "Applicable law", text: "This legal notice is governed by Spanish law." },
+    ],
+  },
+
   footer: {
     tagline: "Technology and systems for better connected business processes.",
     company: "Company",
     product: "Product",
     legal: "Legal",
     privacy: "Privacy",
+    legalNotice: "Legal notice",
     rights: "All rights reserved.",
     prototype: "Preview version. The demo uses fictitious data.",
   },

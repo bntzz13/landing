@@ -1,3 +1,4 @@
+import { legalOwner } from "@/config/legal";
 import Link from "next/link";
 import { AntebicLogo } from "@/components/brand/Logo";
 import type { Locale } from "@/i18n/config";
@@ -33,6 +34,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: SiteDiction
           <div className={col}>
             <p className="eyebrow !text-slate-500">{footer.legal}</p>
             <Link className={link} href={pageHref(locale, "privacy")}>{footer.privacy}</Link>
+            {legalOwner && <Link className={link} href={pageHref(locale, "legal")}>{footer.legalNotice}</Link>}
           </div>
         </div>
       </div>

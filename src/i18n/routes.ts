@@ -1,13 +1,18 @@
 import type { Locale } from "./config";
 
 /** Pages of the corporate website, with localized, clean URL slugs. */
-export const sitePages = ["home", "solutions", "howItWorks", "demo", "contact", "privacy"] as const;
+import { legalOwner } from "@/config/legal";
+
+export const sitePages = ["home", "solutions", "howItWorks", "demo", "contact", "privacy", "legal"] as const;
 export type SitePage = (typeof sitePages)[number];
 
 export const slugs: Record<Locale, Record<SitePage, string>> = {
-  es: { home: "", solutions: "soluciones", howItWorks: "como-funciona", demo: "demostracion", contact: "contacto", privacy: "privacidad" },
-  en: { home: "", solutions: "solutions", howItWorks: "how-it-works", demo: "demo", contact: "contact", privacy: "privacy" },
+  es: { home: "", solutions: "soluciones", howItWorks: "como-funciona", demo: "demostracion", contact: "contacto", privacy: "privacidad", legal: "aviso-legal" },
+  en: { home: "", solutions: "solutions", howItWorks: "how-it-works", demo: "demo", contact: "contact", privacy: "privacy", legal: "legal-notice" },
 };
+
+/** Pages that are actually published (the legal notice only once real owner data exists). */
+export const publishedPages: readonly SitePage[] = sitePages.filter((p) => p !== "legal" || legalOwner !== null);
 
 export function pageHref(locale: Locale, page: SitePage, hash?: string) {
   const slug = slugs[locale][page];
@@ -15,7 +20,7 @@ export function pageHref(locale: Locale, page: SitePage, hash?: string) {
 }
 
 export function pageFromSlug(locale: Locale, slug: string): SitePage | undefined {
-  return (Object.entries(slugs[locale]) as [SitePage, string][]).find(([, s]) => s === slug && s !== "")?.[0];
+  return (Object.entries(slugs[locale]) as [SitePage, string][]).find(([p, s]) => s === slug && s !== "" && publishedPages.includes(p))?.[0];
 }
 
 export const opsBase = (locale: Locale) => `/${locale}/operations`;

@@ -35,6 +35,10 @@ const es = {
       title: "Privacidad y estado del prototipo | ANTEBIC",
       description: "Información sobre el tratamiento de datos en esta versión preliminar del sitio web de ANTEBIC.",
     },
+    legal: {
+      title: "Aviso legal | ANTEBIC",
+      description: "Datos identificativos del titular del sitio web de ANTEBIC y condiciones de uso.",
+    },
   },
 
   common: {
@@ -356,12 +360,29 @@ const es = {
     ],
   },
 
+  legal: {
+    eyebrow: "Legal",
+    title: "Aviso legal",
+    ownerTitle: "Titular del sitio web",
+    ownerIntro: "En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:",
+    fields: { name: "Titular", nameCompany: "Razón social", taxId: "NIF", taxIdCompany: "CIF", address: "Domicilio", email: "Correo electrónico", phone: "Teléfono", registry: "Datos registrales" },
+    sections: [
+      { title: "Objeto", text: "Este sitio web presenta los servicios de ANTEBIC y ofrece una demostración del panel ANTEBIC Operations con datos ficticios. El acceso y la navegación implican la aceptación de este aviso legal." },
+      { title: "Uso del sitio", text: "La persona usuaria se compromete a hacer un uso adecuado del sitio y de sus contenidos, a no introducir información real o confidencial en la demostración y a no utilizar el sitio para fines ilícitos o que perjudiquen a terceros." },
+      { title: "Propiedad intelectual e industrial", text: "Los textos, el diseño, el logotipo y el código de este sitio pertenecen a su titular o se utilizan con autorización. No se permite su reproducción o distribución sin consentimiento previo, salvo para uso personal y privado." },
+      { title: "Responsabilidad", text: "El titular procura que la información sea correcta y esté actualizada, pero no garantiza la ausencia de errores ni la disponibilidad continua del sitio. La demostración tiene carácter ilustrativo y no constituye un servicio contratado." },
+      { title: "Protección de datos", text: "El tratamiento de los datos enviados a través del formulario de contacto se describe en la página de privacidad." },
+      { title: "Legislación aplicable", text: "Este aviso legal se rige por la legislación española." },
+    ],
+  },
+
   footer: {
     tagline: "Tecnología y sistemas para procesos empresariales mejor conectados.",
     company: "Compañía",
     product: "Producto",
     legal: "Legal",
     privacy: "Privacidad",
+    legalNotice: "Aviso legal",
     rights: "Todos los derechos reservados.",
     prototype: "Versión preliminar. La demostración utiliza datos ficticios.",
   },

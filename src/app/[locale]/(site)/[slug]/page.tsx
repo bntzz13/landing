@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { locales, type Locale } from "@/i18n/config";
-import { pageFromSlug, slugs, sitePages } from "@/i18n/routes";
+import { pageFromSlug, pageHref, slugs, publishedPages } from "@/i18n/routes";
 import { getSiteDictionary } from "@/i18n/site";
 import { buildMetadata } from "@/lib/metadata";
 import { SolutionsPage } from "@/components/site/pages/SolutionsPage";
@@ -8,6 +8,8 @@ import { HowItWorksPage } from "@/components/site/pages/HowItWorksPage";
 import { DemoPage } from "@/components/site/pages/DemoPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
 import { PrivacyPage } from "@/components/site/pages/PrivacyPage";
+import { LegalPage } from "@/components/site/pages/LegalPage";
+import { legalOwner } from "@/config/legal";
 import { isContactDeliveryConfigured } from "@/lib/contact-delivery";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -15,7 +17,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => sitePages.filter((p) => p !== "home").map((p) => ({ locale, slug: slugs[locale][p] })));
+  return locales.flatMap((locale) => publishedPages.filter((p) => p !== "home").map((p) => ({ locale, slug: slugs[locale][p] })));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -43,6 +45,8 @@ export default async function SitePage({ params }: Props) {
       return <ContactPage locale={locale} d={d} />;
     case "privacy":
       return <PrivacyPage d={d} formConnected={isContactDeliveryConfigured()} />;
+    case "legal":
+      return legalOwner ? <LegalPage d={d} owner={legalOwner} privacyHref={pageHref(locale, "privacy")} /> : notFound();
     default:
       notFound();
   }

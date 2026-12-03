@@ -14,7 +14,7 @@ Lista de trabajo para pasar del prototipo a un servicio que maneje datos reales 
 
 ## 2. Legal y protección de datos (RGPD / LOPDGDD / LSSI)
 
-- [ ] **P0** Aviso legal con datos identificativos del titular (LSSI art. 10).
+- [ ] **P0** Aviso legal: la página ya existe (`/es/aviso-legal`, `/en/legal-notice`) pero está oculta. Rellenar `src/config/legal.ts` con los datos **reales** del titular (tras el alta como autónomo o la constitución de la empresa); al hacerlo aparece sola en el pie y en el sitemap.
 - [ ] **P0** Política de privacidad definitiva (responsable, finalidades, bases jurídicas, plazos, derechos, encargados).
 - [ ] **P0** Registro de actividades de tratamiento y análisis de riesgos; valorar EIPD si se tratan grandes volúmenes de datos de terceros.
 - [ ] **P0** Contrato de encargado de tratamiento (art. 28 RGPD) con cada cliente: ANTEBIC tratará datos de sus facturas y contactos.

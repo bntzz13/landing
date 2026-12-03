@@ -105,6 +105,6 @@ búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de 
 - **Tendencias del dashboard:** se calculan con los datos ficticios (hoy frente a hace 30 días, reconstruido a partir del historial).
 - **Formulario de contacto:** envía por correo con Resend solo si están las variables de servidor; no guarda nada. El límite de peticiones (5 cada 10 min por IP) es en memoria y orientativo en plataformas *serverless*.
 - **Panel:** sin autenticación; los roles no restringen permisos; los datos son locales al navegador.
-- **Legal:** aviso legal y política de privacidad definitivos pendientes de redacción profesional.
+- **Legal:** el aviso legal está preparado pero oculto hasta rellenar `src/config/legal.ts` con datos reales; la política de privacidad definitiva está pendiente de revisión profesional.
 - **Campos de fecha nativos:** siguen el idioma del navegador, no el de la interfaz.
 - **Página 404:** es bilingüe, porque Next.js no le pasa el idioma de la ruta.
