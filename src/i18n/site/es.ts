@@ -61,20 +61,13 @@ const es = {
 
   home: {
     hero: {
-      eyebrow: "Technology & Business Systems",
       title: "Your business. Better connected.",
       subtitle:
         "Transformamos procesos empresariales complejos en operaciones más claras, organizadas y eficientes.",
       primary: "Descubrir ANTEBIC",
       secondary: "Solicitar una consulta",
-      focusLabel: "Primer servicio",
-      demoTag: "Ejemplo ficticio",
-      focus: "Gestión de procesos administrativos y facturación B2B para proveedores técnicos e industriales.",
-      tags: [
-        { label: "Pedido PO-48213", state: "Referencia verificada", tone: "teal" },
-        { label: "Parte de trabajo PT-0187", state: "Pendiente de firma", tone: "amber" },
-        { label: "Factura FV-2026-0412", state: "Presentada", tone: "violet" },
-      ],
+      strip: ["Gestión|documental", "Control|de facturación", "Detección|de incidencias", "Seguimiento|administrativo", "Organización|de procesos"],
+      stripLabel: "Servicios",
     },
     problems: {
       eyebrow: "El problema",
@@ -216,6 +209,7 @@ const es = {
     eyebrow: "Cómo funciona",
     title: "Un proceso en seis pasos, de la situación actual a los resultados medidos.",
     intro: "Cada empresa trabaja de forma distinta. Por eso el servicio empieza con un análisis y se adapta a sus clientes, sus portales y su volumen.",
+    anchorPrefix: "paso-",
     doLabel: "Qué hacemos",
     outputLabel: "Resultado",
     steps: [

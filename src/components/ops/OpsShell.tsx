@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, FileText, FolderOpen, AlertTriangle, CalendarClock, BarChart3, Settings, Menu, X, ArrowLeft, RotateCcw, FlaskConical } from "lucide-react";
-import { AntebicSymbol } from "@/components/brand/Logo";
+import { LayoutDashboard, FileText, FolderOpen, AlertTriangle, CalendarClock, BarChart3, Settings, Menu, X, ArrowLeft, RotateCcw, FlaskConical, MoreHorizontal } from "lucide-react";
+import { AntebicLogo, AntebicSymbol } from "@/components/brand/Logo";
+import { Notifications } from "./Notifications";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { buttonClass } from "@/components/ui/button";
 import { useOps } from "@/features/ops/state/OpsProvider";
@@ -43,17 +44,21 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
       ],
     },
   ];
+  const tabItems = [
+    { href: base, label: t.nav.dashboard, icon: LayoutDashboard, exact: true, count: 0 },
+    { href: `${base}/invoices`, label: t.nav.invoices, icon: FileText, exact: false, count: 0 },
+    { href: `${base}/incidents`, label: t.nav.incidents, icon: AlertTriangle, exact: false, count: openIncidents },
+    { href: `${base}/follow-up`, label: t.nav.followUp, icon: CalendarClock, exact: false, count: overdueFollowUps },
+  ];
   const isActive = (href: string, exact?: boolean) => (exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
   const me = index.users.get(state.settings.preferences.currentUserId);
 
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-2.5 px-5">
-        <AntebicSymbol className="h-7 w-7" />
-        <div className="leading-none">
-          <p className="font-display text-[15px] font-extrabold tracking-[0.12em] text-paper">ANTEBIC</p>
-          <p className="mt-1 text-[10px] font-medium tracking-[0.14em] text-slate-400">OPERATIONS</p>
-        </div>
+        <Link href={base} aria-label={t.app.name} className="rounded-md">
+          <AntebicLogo size="sm" product="Operations" />
+        </Link>
       </div>
       <nav aria-label={t.app.name} className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
         {groups.map((g) => (
@@ -70,14 +75,13 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13.5px] transition-colors",
-                        active ? "bg-white/[0.07] text-paper" : "text-slate-400 hover:bg-white/[0.04] hover:text-paper",
+                        active ? "bg-violet-600 text-white shadow-[0_8px_24px_-12px_rgba(121,91,255,0.9)]" : "text-slate-400 hover:bg-white/[0.04] hover:text-paper",
                       )}
                     >
-                      {active && <span className="absolute -left-3 top-1.5 bottom-1.5 w-[3px] rounded-r bg-gradient-to-b from-violet-500 to-teal-500" aria-hidden />}
-                      <Icon className={cn("h-4 w-4", active ? "text-violet-300" : "text-slate-500 group-hover:text-slate-300")} strokeWidth={1.8} />
+                      <Icon className={cn("h-4 w-4", active ? "text-white" : "text-slate-500 group-hover:text-slate-300")} strokeWidth={1.8} />
                       <span className="flex-1">{item.label}</span>
                       {"count" in item && !!item.count && (
-                        <span className="rounded-full bg-white/[0.08] px-1.5 py-px text-[11px] tabular-nums text-slate-300">{item.count}</span>
+                        <span className={cn("min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums", active ? "bg-white/20 text-white" : "bg-violet-500/80 text-white")}>{item.count}</span>
                       )}
                     </Link>
                   </li>
@@ -95,6 +99,7 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
             <p className="truncate text-[11px] text-slate-500">{me ? t.role[me.role] : ""} · {t.app.signedInAs}</p>
           </div>
         </div>
+        <div className="sm:hidden"><LanguageSwitcher locale={locale} label={t.app.language} /></div>
         <Link href={pageHref(locale, "home")} className="flex items-center gap-2 px-1 text-[12.5px] text-slate-400 hover:text-paper">
           <ArrowLeft className="h-3.5 w-3.5" /> {t.app.backToSite}
         </Link>
@@ -125,7 +130,7 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
           <button onClick={() => setOpen(true)} aria-label={t.app.menu} className="-ml-1 rounded-md p-2 text-slate-300 hover:bg-white/[0.06] lg:hidden">
             <Menu className="h-5 w-5" />
           </button>
-          <AntebicSymbol className="h-6 w-6 lg:hidden" />
+          <AntebicSymbol className="h-7 w-7 lg:hidden" />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[11.5px] font-medium text-amber-300" title={t.app.demoNotice}>
             <FlaskConical className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">{t.app.demoBadge}</span>
@@ -140,14 +145,51 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
             <button onClick={() => setConfirmReset(true)} aria-label={t.app.resetDemo} title={t.app.resetDemo} className="rounded-md p-2 text-slate-400 hover:bg-white/[0.06] hover:text-paper md:hidden">
               <RotateCcw className="h-4 w-4" />
             </button>
-            <LanguageSwitcher locale={locale} label={t.app.language} />
+            <span className="hidden sm:block"><LanguageSwitcher locale={locale} label={t.app.language} /></span>
+            <Notifications />
+            {me && (
+              <Link href={`${base}/settings#preferences`} title={t.app.profile} className="flex items-center gap-2.5 rounded-lg py-1 pl-1 pr-1 hover:bg-white/[0.05] sm:pr-2.5">
+                <Avatar name={me.name} className="h-8 w-8 text-[11px]" />
+                <span className="hidden text-left leading-tight xl:block">
+                  <span className="block text-[12.5px] font-medium text-paper">{me.name}</span>
+                  <span className="block text-[11px] text-slate-500">{t.role[me.role]}</span>
+                </span>
+              </Link>
+            )}
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8">
           {children}
         </main>
-        <footer className="mx-auto max-w-[1400px] px-4 pb-8 text-[11.5px] text-slate-500 sm:px-6">{t.app.demoNotice}</footer>
+        <footer className="mx-auto max-w-[1400px] px-4 pb-24 text-[11.5px] text-slate-500 sm:px-6 lg:pb-8">{t.app.demoNotice}</footer>
       </div>
+
+      {/* mobile tab bar */}
+      <nav aria-label={t.app.name} className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-night-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+        <ul className="grid grid-cols-5">
+          {tabItems.map((item) => {
+            const active = isActive(item.href, item.exact);
+            const Icon = item.icon;
+            return (
+              <li key={item.href}>
+                <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("relative flex flex-col items-center gap-1 py-2.5 text-[10.5px] font-medium", active ? "text-violet-300" : "text-slate-400")}>
+                  <span className="relative">
+                    <Icon className="h-5 w-5" strokeWidth={1.8} />
+                    {!!item.count && <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-violet-500 px-1 text-center text-[9.5px] font-semibold leading-4 text-white">{item.count}</span>}
+                  </span>
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <button onClick={() => setOpen(true)} className="flex w-full flex-col items-center gap-1 py-2.5 text-[10.5px] font-medium text-slate-400">
+              <MoreHorizontal className="h-5 w-5" strokeWidth={1.8} />
+              {t.app.more}
+            </button>
+          </li>
+        </ul>
+      </nav>
 
       <Modal
         open={confirmReset}

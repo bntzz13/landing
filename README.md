@@ -72,7 +72,7 @@ No se usan librerías de i18n, formularios ni estado: se resuelven con pocas lí
 ## Funcionalidad verificada
 
 Probada con un script de navegador automatizado sobre la compilación de producción:
-búsqueda, filtros sincronizados con la URL, ordenación, exportación CSV, alta de factura con validación, cambio de estado con nota e historial, registro y resolución de incidencias, validación y clasificación de documentos, registro de contactos, marcar aceptada, alta de usuarios, persistencia tras recargar, restablecimiento, formulario de contacto (validación, foco, confirmación) y ausencia de textos en otro idioma en cada pantalla ES/EN.
+búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de estado y exportación de la selección, menú «⋯» por fila, paginación numerada, avisos, enlaces del donut, barra inferior en móvil, selector de idioma, ordenación, exportación CSV, alta de factura con validación, cambio de estado con nota e historial, registro y resolución de incidencias, validación y clasificación de documentos, registro de contactos, marcar aceptada, alta de usuarios, persistencia tras recargar, restablecimiento, formulario de contacto (validación, foco, confirmación) y ausencia de textos en otro idioma en cada pantalla ES/EN.
 
 ## Documentación
 
@@ -83,7 +83,8 @@ búsqueda, filtros sincronizados con la URL, ordenación, exportación CSV, alta
 
 ## Limitaciones conocidas
 
-- **Logotipo:** la imagen de referencia no llegó al entorno de desarrollo. El símbolo (`src/components/brand/Logo.tsx`, `src/app/icon.svg`, `public/antebic-symbol.svg`) es una interpretación vectorial del brief: A geométrica violeta y turquesa, sin ®. Debe sustituirse por el archivo oficial.
+- **Logotipo:** reconstruido en vector a partir de las maquetas facilitadas (`src/components/brand/Logo.tsx`, `src/app/icon.svg`, `public/antebic-symbol.svg`), sin ®. Debe sustituirse por el archivo oficial si existe.
+- **Tendencias del dashboard:** se calculan con los datos ficticios (hoy frente a hace 30 días, reconstruido a partir del historial).
 - **Formulario de contacto:** valida en cliente y servidor pero **no envía ni guarda** nada (`deliverLead()` en `src/app/api/contact/route.ts` está vacío a propósito). La interfaz lo indica.
 - **Panel:** sin autenticación; los roles no restringen permisos; los datos son locales al navegador.
 - **Legal:** aviso legal y política de privacidad definitivos pendientes de redacción profesional.

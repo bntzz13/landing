@@ -6,13 +6,14 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { AntebicLogo } from "@/components/brand/Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageMenu } from "./LanguageMenu";
 import { buttonClass } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { opsBase, pageHref, type SitePage } from "@/i18n/routes";
 import type { SiteDictionary } from "@/i18n/site";
 import { cn } from "@/lib/cn";
 
-const navPages: SitePage[] = ["solutions", "howItWorks", "demo", "contact"];
+const navPages: SitePage[] = ["home", "solutions", "howItWorks", "demo", "contact"];
 
 export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteDictionary["nav"]; common: SiteDictionary["common"] }) {
   const pathname = usePathname();
@@ -43,7 +44,7 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
         scrolled || open ? "border-b border-white/[0.07] bg-night-900/85 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
-      <div className="container-site flex h-[68px] items-center justify-between gap-6">
+      <div className="container-site flex h-[72px] items-center justify-between gap-6">
         <Link href={pageHref(locale, "home")} aria-label="ANTEBIC" className="rounded-md">
           <AntebicLogo showDescriptor />
         </Link>
@@ -60,13 +61,13 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
               )}
             >
               {nav[p as keyof typeof nav]}
-              {isActive(p) && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-gradient-to-r from-violet-500 to-teal-500" />}
+              {isActive(p) && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-violet-500" />}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSwitcher locale={locale} label={common.language} />
+          <LanguageMenu locale={locale} label={common.language} />
           <Link href={pageHref(locale, "contact")} className={buttonClass({ size: "sm", className: "h-9 px-4" })}>
             {nav.cta}
           </Link>
@@ -85,9 +86,9 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
       </div>
 
       {open && (
-        <div id="mobile-nav" className="animate-fade h-[calc(100dvh-68px)] overflow-y-auto border-t border-white/[0.07] bg-night-900 lg:hidden">
+        <div id="mobile-nav" className="animate-fade h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/[0.07] bg-night-900 lg:hidden">
           <nav aria-label="Principal" className="container-site flex flex-col py-6">
-            {(["home", ...navPages] as SitePage[]).map((p) => (
+            {navPages.map((p) => (
               <Link
                 key={p}
                 href={pageHref(locale, p)}

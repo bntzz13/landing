@@ -58,19 +58,12 @@ const en: SiteDictionary = {
 
   home: {
     hero: {
-      eyebrow: "Technology & Business Systems",
       title: "Your business. Better connected.",
       subtitle: "We turn complex business processes into clearer, better organised and more efficient operations.",
       primary: "Discover ANTEBIC",
       secondary: "Request a consultation",
-      focusLabel: "First service",
-      demoTag: "Fictitious example",
-      focus: "Administrative process and B2B invoicing management for technical and industrial suppliers.",
-      tags: [
-        { label: "Purchase order PO-48213", state: "Reference verified", tone: "teal" },
-        { label: "Work report PT-0187", state: "Awaiting signature", tone: "amber" },
-        { label: "Invoice FV-2026-0412", state: "Submitted", tone: "violet" },
-      ],
+      strip: ["Document|management", "Invoicing|control", "Issue|detection", "Administrative|follow-up", "Process|organisation"],
+      stripLabel: "Services",
     },
     problems: {
       eyebrow: "The problem",
@@ -210,6 +203,7 @@ const en: SiteDictionary = {
     eyebrow: "How it works",
     title: "A six-step process, from your current situation to measured results.",
     intro: "Every company works differently. That is why the service starts with an analysis and adapts to your clients, portals and volume.",
+    anchorPrefix: "step-",
     doLabel: "What we do",
     outputLabel: "Outcome",
     steps: [

@@ -84,6 +84,12 @@
   .eyebrow {
     @apply font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-400;
   }
+  .pill-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/[0.08] px-3.5 py-1.5 font-display text-[11.5px] font-semibold tracking-[0.04em] text-violet-200;
+  }
+  .check {
+    @apply h-4 w-4 cursor-pointer rounded border-white/25 bg-transparent align-middle accent-violet-500;
+  }
   .hairline {
     border-color: rgb(244 245 250 / 0.08);
   }

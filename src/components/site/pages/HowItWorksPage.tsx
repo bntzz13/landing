@@ -2,6 +2,7 @@ import { UserCheck, ClipboardCheck } from "lucide-react";
 import { PageHero } from "../SectionHeading";
 import { Reveal } from "../Reveal";
 import { CtaBand } from "../CtaBand";
+import { StepCards } from "../StepCards";
 import type { Locale } from "@/i18n/config";
 import { pageHref } from "@/i18n/routes";
 import type { SiteDictionary } from "@/i18n/site";
@@ -10,13 +11,17 @@ export function HowItWorksPage({ locale, d }: { locale: Locale; d: SiteDictionar
   const h = d.howItWorks;
   return (
     <>
-      <PageHero eyebrow={h.eyebrow} title={h.title} intro={h.intro} />
+      <PageHero eyebrow={h.eyebrow} title={h.title} intro={h.intro}>
+        <div className="mt-12">
+          <StepCards steps={h.steps} anchorPrefix={h.anchorPrefix} />
+        </div>
+      </PageHero>
       <section className="py-20 sm:py-28">
         <div className="container-site">
           <ol className="relative">
             <div className="absolute bottom-6 left-[23px] top-6 w-px bg-gradient-to-b from-violet-500/70 via-white/10 to-teal-500/70 md:left-1/2" aria-hidden />
             {h.steps.map((s, i) => (
-              <Reveal as="li" key={s.title} className="relative grid gap-6 pb-14 last:pb-0 md:grid-cols-2 md:gap-16">
+              <Reveal as="li" id={`${h.anchorPrefix}${i + 1}`} key={s.title} className="relative grid scroll-mt-28 gap-6 pb-14 last:pb-0 md:grid-cols-2 md:gap-16">
                 <span className="absolute left-0 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-night-900 font-display text-base font-bold text-paper md:left-1/2 md:-translate-x-1/2">
                   {String(i + 1).padStart(2, "0")}
                 </span>

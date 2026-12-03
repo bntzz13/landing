@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Download, Plus, FilterX } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { useToast } from "@/components/ui/Toast";
@@ -29,6 +29,15 @@ export function Incidents() {
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir }>({ key: "priority", dir: "desc" });
   const [page, setPage] = useState(1);
   const [form, setForm] = useState<{ open: boolean; incident?: Incident }>({ open: false });
+  // Deep link from the alerts menu: ?open=<incidentId> opens that incident.
+  const openId = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("open");
+  useEffect(() => {
+    if (!openId) return;
+    const inc = state.incidents.find((i) => i.id === openId);
+    if (inc) setForm({ open: true, incident: inc });
+    window.history.replaceState(null, "", window.location.pathname);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openId]);
   const pageSize = state.settings.preferences.pageSize;
   const compact = state.settings.preferences.density === "compact";
 
@@ -165,7 +174,7 @@ export function Incidents() {
                 </li>
               ))}
             </ul>
-            <Pagination page={p} total={pages} onPage={setPage} labels={t.common} />
+            <Pagination page={p} total={pages} onPage={setPage} labels={t.common} count={rows.length} pageSize={pageSize} />
           </>
         )}
       </div>

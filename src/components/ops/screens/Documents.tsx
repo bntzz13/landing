@@ -189,7 +189,7 @@ export function Documents() {
             </table>
           </div>
         )}
-        <Pagination page={p} total={pages} onPage={setPage} labels={t.common} />
+        <Pagination page={p} total={pages} onPage={setPage} labels={t.common} count={total} pageSize={pageSize} />
       </div>
       <DocumentPreview doc={preview} onClose={() => setPreviewId(null)} />
     </>

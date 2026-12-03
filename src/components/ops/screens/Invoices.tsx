@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { Download, Plus, AlertTriangle, FilterX } from "lucide-react";
+import { Download, Plus, AlertTriangle, FilterX, ExternalLink, ListChecks, X } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { useToast } from "@/components/ui/Toast";
 import { useOps } from "@/features/ops/state/OpsProvider";
@@ -14,6 +14,9 @@ import { opsBase } from "@/i18n/routes";
 import { cn } from "@/lib/cn";
 import { Badge, EmptyState, PageHeader, Pagination, SearchInput, Select, SortHeader, invoiceStatusTone, sortBy, tableHeadClass, thClass, type SortDir } from "../ui";
 import { InvoiceForm } from "../InvoiceForm";
+import { IncidentForm } from "../IncidentForm";
+import { RowMenu } from "../RowMenu";
+import { StatusDialog } from "../StatusDialog";
 
 type SortKey = "number" | "client" | "issueDate" | "amount" | "poNumber" | "status" | "incidents" | "updatedAt";
 
@@ -33,6 +36,10 @@ export function Invoices() {
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir }>({ key: "updatedAt", dir: "desc" });
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [statusIds, setStatusIds] = useState<string[]>([]);
+  const [incidentFor, setIncidentFor] = useState<string | null>(null);
+  const b = t.invoices.bulk;
   const pageSize = state.settings.preferences.pageSize;
   const compact = state.settings.preferences.density === "compact";
 
@@ -51,7 +58,7 @@ export function Invoices() {
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const filtered = state.invoices.filter((i) => {
-      if (status !== "all" && i.status !== status) return false;
+      if (status !== "all" && !status.split(",").includes(i.status)) return false;
       if (client !== "all" && i.clientId !== client) return false;
       const open = index.openIncidents(i.id).length;
       if (inc === "with" && !open) return false;
@@ -77,16 +84,40 @@ export function Invoices() {
   const toggleSort = (key: SortKey) => setSort((s) => ({ key, dir: s.key === key && s.dir === "desc" ? "asc" : "desc" }));
   const filtersActive = q || status !== "all" || client !== "all" || inc !== "all";
 
-  function exportCsv() {
+  function exportCsv(list: Invoice[] = rows) {
     const csv = toCsv(
       [c.number, c.client, c.date, c.amount, c.po, c.status, c.incidents, c.updated],
-      rows.map((i) => [i.number, index.clients.get(i.clientId)?.name, i.issueDate, i.amount.toFixed(2).replace(".", locale === "es" ? "," : "."), i.poNumber, t.invoiceStatus[i.status], index.openIncidents(i.id).length, i.updatedAt.slice(0, 16).replace("T", " ")]),
+      list.map((i) => [i.number, index.clients.get(i.clientId)?.name, i.issueDate, i.amount.toFixed(2).replace(".", locale === "es" ? "," : "."), i.poNumber, t.invoiceStatus[i.status], index.openIncidents(i.id).length, i.updatedAt.slice(0, 16).replace("T", " ")]),
     );
     downloadCsv(csvName(locale === "es" ? "facturas" : "invoices"), csv);
-    notify(`${t.common.exportCsv} · ${rows.length === 1 ? t.common.result : fmt(t.common.results, { n: rows.length })}`, "info");
+    notify(`${t.common.exportCsv} · ${list.length === 1 ? t.common.result : fmt(t.common.results, { n: list.length })}`, "info");
   }
 
-  const sh = (key: SortKey, label: string, align?: "right") => <SortHeader label={label} active={sort.key === key} dir={sort.dir} onClick={() => toggleSort(key)} align={align} sortLabel={fmt(t.common.sortBy, { c: label })} />;
+  // selection (kept across pages; pruned when filters hide rows)
+  const visibleIds = visible.map((i) => i.id);
+  const allOnPage = visibleIds.length > 0 && visibleIds.every((id) => selected.has(id));
+  const someOnPage = visibleIds.some((id) => selected.has(id));
+  const toggle = (id: string) => setSelected((prev) => {
+    const next = new Set(prev);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+  });
+  const togglePage = () => setSelected((prev) => {
+    const next = new Set(prev);
+    visibleIds.forEach((id) => (allOnPage ? next.delete(id) : next.add(id)));
+    return next;
+  });
+  const selectedRows = rows.filter((i) => selected.has(i.id));
+  useEffect(() => {
+    const ids = new Set(rows.map((i) => i.id));
+    setSelected((prev) => {
+      const next = new Set([...prev].filter((id) => ids.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [rows]);
+
+  const sh = (key: SortKey, label: string, align?: "right", className?: string) => <SortHeader label={label} active={sort.key === key} dir={sort.dir} onClick={() => toggleSort(key)} align={align} className={className} sortLabel={fmt(t.common.sortBy, { c: label })} />;
   const td = cn("px-4", compact ? "py-2" : "py-3.5");
 
   return (
@@ -96,7 +127,7 @@ export function Invoices() {
         subtitle={t.invoices.subtitle}
         actions={
           <>
-            <button onClick={exportCsv} className={buttonClass({ variant: "secondary", size: "sm" })}>
+            <button onClick={() => exportCsv()} className={buttonClass({ variant: "secondary", size: "sm" })}>
               <Download className="h-3.5 w-3.5" /> {t.common.exportCsv}
             </button>
             <button onClick={() => setCreating(true)} className={buttonClass({ size: "sm" })}>
@@ -110,7 +141,7 @@ export function Invoices() {
         <div className="flex flex-col gap-2 border-b border-white/[0.06] p-3 lg:flex-row lg:items-center">
           <SearchInput value={q} onChange={setQ} placeholder={t.invoices.searchPlaceholder} className="lg:w-80" />
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            <Select label={t.invoices.filterStatus} value={status} onChange={setStatus} className="sm:w-48" options={[{ value: "all", label: `${t.invoices.filterStatus}: ${t.common.all}` }, ...invoiceStatuses.map((s) => ({ value: s, label: t.invoiceStatus[s] }))]} />
+            <Select label={t.invoices.filterStatus} value={status} onChange={setStatus} className="sm:w-48" options={[{ value: "all", label: `${t.invoices.filterStatus}: ${t.common.all}` }, ...invoiceStatuses.map((s) => ({ value: s, label: t.invoiceStatus[s] })), ...(status.includes(",") ? [{ value: status, label: status.split(",").map((s) => t.invoiceStatus[s as InvoiceStatus] ?? s).join(" + ") }] : [])]} />
             <Select label={t.invoices.filterClient} value={client} onChange={setClient} className="sm:w-52" options={[{ value: "all", label: `${t.invoices.filterClient}: ${t.common.all}` }, ...state.clients.map((cl) => ({ value: cl.id, label: cl.name }))]} />
             <Select label={t.invoices.filterIncidents} value={inc} onChange={setInc} className="col-span-2 sm:w-52" options={[{ value: "all", label: `${t.invoices.filterIncidents}: ${t.common.allFem}` }, { value: "with", label: t.invoices.withIncidents }, { value: "without", label: t.invoices.withoutIncidents }]} />
           </div>
@@ -124,6 +155,21 @@ export function Invoices() {
           </div>
         </div>
 
+        {selected.size > 0 && (
+          <div className="animate-fade flex flex-wrap items-center gap-2 border-b border-violet-500/25 bg-violet-500/[0.08] px-4 py-2.5" role="region" aria-label={selected.size === 1 ? b.selectedOne : fmt(b.selected, { n: selected.size })}>
+            <span className="mr-2 text-[13px] font-medium text-paper" aria-live="polite">{selected.size === 1 ? b.selectedOne : fmt(b.selected, { n: selected.size })}</span>
+            <button onClick={() => setStatusIds([...selected])} className={buttonClass({ size: "sm" })}>
+              <ListChecks className="h-3.5 w-3.5" /> {b.changeStatus}
+            </button>
+            <button onClick={() => exportCsv(selectedRows)} className={buttonClass({ variant: "secondary", size: "sm" })}>
+              <Download className="h-3.5 w-3.5" /> {b.export}
+            </button>
+            <button onClick={() => setSelected(new Set())} className="ml-auto inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-paper">
+              <X className="h-3.5 w-3.5" /> {b.clear}
+            </button>
+          </div>
+        )}
+
         {rows.length === 0 ? (
           <EmptyState text={t.common.noResults} />
         ) : (
@@ -133,6 +179,16 @@ export function Invoices() {
               <table className="w-full text-[13.5px]">
                 <thead className={tableHeadClass}>
                   <tr>
+                    <th className="w-10 pl-4 pr-0">
+                      <input
+                        type="checkbox"
+                        aria-label={b.selectAll}
+                        checked={allOnPage}
+                        ref={(el) => { if (el) el.indeterminate = !allOnPage && someOnPage; }}
+                        onChange={togglePage}
+                        className="check"
+                      />
+                    </th>
                     {sh("number", c.number)}
                     {sh("client", c.client)}
                     {sh("issueDate", c.date)}
@@ -140,7 +196,8 @@ export function Invoices() {
                     {sh("poNumber", c.po)}
                     {sh("status", c.status)}
                     {sh("incidents", c.incidents)}
-                    {sh("updatedAt", c.updated)}
+                    {sh("updatedAt", c.updated, undefined, "hidden 2xl:table-cell")}
+                    <th className="w-12"><span className="sr-only">{t.common.actions}</span></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.05]">
@@ -148,11 +205,14 @@ export function Invoices() {
                     const open = index.openIncidents(i.id).length;
                     const href = `${base}/invoices/${i.id}`;
                     return (
-                      <tr key={i.id} onClick={() => router.push(href)} className="cursor-pointer transition-colors hover:bg-white/[0.025]">
+                      <tr key={i.id} onClick={() => router.push(href)} className={cn("cursor-pointer transition-colors hover:bg-white/[0.025]", selected.has(i.id) && "bg-violet-500/[0.07] hover:bg-violet-500/[0.1]")}>
+                        <td className={cn(td, "w-10 pr-0")} onClick={(e) => e.stopPropagation()}>
+                          <input type="checkbox" className="check" aria-label={fmt(b.selectRow, { n: i.number })} checked={selected.has(i.id)} onChange={() => toggle(i.id)} />
+                        </td>
                         <td className={td}>
                           <Link href={href} onClick={(e) => e.stopPropagation()} className="whitespace-nowrap font-mono text-[13px] font-medium text-paper hover:text-violet-300">{i.number}</Link>
                         </td>
-                        <td className={cn(td, "max-w-[220px] truncate text-slate-200")}>{index.clients.get(i.clientId)?.name}</td>
+                        <td className={cn(td, "max-w-[200px] truncate text-slate-200")}>{index.clients.get(i.clientId)?.name}</td>
                         <td className={cn(td, "whitespace-nowrap text-slate-400")}>{date(i.issueDate, locale)}</td>
                         <td className={cn(td, "whitespace-nowrap text-right tabular-nums text-slate-200")}>{money(i.amount, locale)}</td>
                         <td className={cn(td, "whitespace-nowrap font-mono text-[12.5px] text-slate-400")}>{i.poNumber}</td>
@@ -164,7 +224,17 @@ export function Invoices() {
                             <span className="text-slate-600">—</span>
                           )}
                         </td>
-                        <td className={cn(td, "whitespace-nowrap text-slate-400")}>{relTime(i.updatedAt, t.common)}</td>
+                        <td className={cn(td, "hidden whitespace-nowrap text-slate-400 2xl:table-cell")}>{relTime(i.updatedAt, t.common)}</td>
+                        <td className={cn(td, "py-0 pl-0 pr-3 text-right")}>
+                          <RowMenu
+                            label={fmt(t.invoices.rowMenu.label, { n: i.number })}
+                            items={[
+                              { label: t.invoices.rowMenu.open, icon: ExternalLink, onSelect: () => router.push(href) },
+                              { label: t.invoices.rowMenu.incident, icon: AlertTriangle, onSelect: () => setIncidentFor(i.id) },
+                              { label: t.invoices.rowMenu.changeStatus, icon: ListChecks, onSelect: () => setStatusIds([i.id]) },
+                            ]}
+                          />
+                        </td>
                       </tr>
                     );
                   })}
@@ -193,11 +263,13 @@ export function Invoices() {
                 );
               })}
             </ul>
-            <Pagination page={page} total={pages} onPage={setPage} labels={t.common} />
+            <Pagination page={page} total={pages} onPage={setPage} labels={t.common} count={rows.length} pageSize={pageSize} />
           </>
         )}
       </div>
 
+      <StatusDialog ids={statusIds} onClose={() => setStatusIds([])} onDone={() => statusIds.length > 1 && setSelected(new Set())} />
+      <IncidentForm open={!!incidentFor} onClose={() => setIncidentFor(null)} presetInvoiceId={incidentFor ?? undefined} />
       <InvoiceForm open={creating} onClose={() => setCreating(false)} onCreated={(inv) => router.push(`${base}/invoices/${inv.id}`)} />
     </>
   );

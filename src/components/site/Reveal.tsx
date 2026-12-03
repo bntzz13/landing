@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 
 /** Discreet reveal-on-scroll. Content is visible without JS and with reduced motion. */
-export function Reveal({ children, className, delay = 0, as: Tag = "div" }: { children: React.ReactNode; className?: string; delay?: number; as?: "div" | "li" | "section" | "article" }) {
+export function Reveal({ children, className, delay = 0, as: Tag = "div", id }: { children: React.ReactNode; className?: string; delay?: number; as?: "div" | "li" | "section" | "article"; id?: string }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -19,7 +19,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: { ch
   }, []);
   const Comp = Tag as "div";
   return (
-    <Comp ref={ref as React.RefObject<HTMLDivElement>} className={cn(className)} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Comp id={id} ref={ref as React.RefObject<HTMLDivElement>} className={cn(className)} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
       {children}
     </Comp>
   );

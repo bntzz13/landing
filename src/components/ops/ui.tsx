@@ -8,14 +8,14 @@ import type { DocStatus, IncidentStatus, InvoiceStatus, Priority } from "@/featu
 /* ---------------- Status visuals (label + dot: never color alone) ---------------- */
 
 export const invoiceStatusTone: Record<InvoiceStatus, string> = {
-  received: "text-slate-300 bg-white/[0.06] border-white/10 [--dot:var(--color-slate-400)]",
-  inReview: "text-sky-300 bg-sky-400/10 border-sky-400/20 [--dot:var(--color-sky-400)]",
-  docsPending: "text-amber-300 bg-amber-400/10 border-amber-400/20 [--dot:var(--color-amber-400)]",
-  issueDetected: "text-orange-300 bg-orange-400/10 border-orange-400/25 [--dot:#fb923c]",
-  submitted: "text-violet-300 bg-violet-500/12 border-violet-500/25 [--dot:var(--color-violet-400)]",
-  accepted: "text-teal-300 bg-teal-500/10 border-teal-500/25 [--dot:var(--color-teal-400)]",
-  rejected: "text-rose-300 bg-rose-400/10 border-rose-400/25 [--dot:var(--color-rose-400)]",
-  closed: "text-slate-400 bg-white/[0.03] border-white/[0.08] [--dot:var(--color-slate-500)]",
+  received: "bg-slate-300 text-night-950",
+  inReview: "bg-sky-400 text-night-950",
+  docsPending: "bg-amber-400 text-night-950",
+  issueDetected: "bg-orange-400 text-night-950",
+  submitted: "bg-violet-400 text-night-950",
+  accepted: "bg-teal-400 text-night-950",
+  rejected: "bg-rose-400 text-night-950",
+  closed: "bg-slate-600 text-paper",
 };
 /** Chart fill per status (validated categorical steps for the dark surface + neutrals). */
 export const invoiceStatusFill: Record<InvoiceStatus, string> = {
@@ -29,15 +29,15 @@ export const invoiceStatusFill: Record<InvoiceStatus, string> = {
   closed: "#4F587A",
 };
 export const docStatusTone: Record<DocStatus, string> = {
-  missing: "text-rose-300 bg-rose-400/10 border-rose-400/25 [--dot:var(--color-rose-400)]",
-  pending: "text-amber-300 bg-amber-400/10 border-amber-400/20 [--dot:var(--color-amber-400)]",
-  validated: "text-teal-300 bg-teal-500/10 border-teal-500/25 [--dot:var(--color-teal-400)]",
+  missing: "bg-rose-400 text-night-950",
+  pending: "bg-amber-400 text-night-950",
+  validated: "bg-teal-400 text-night-950",
 };
 export const incidentStatusTone: Record<IncidentStatus, string> = {
-  open: "text-rose-300 bg-rose-400/10 border-rose-400/25 [--dot:var(--color-rose-400)]",
-  inProgress: "text-sky-300 bg-sky-400/10 border-sky-400/20 [--dot:var(--color-sky-400)]",
-  waitingClient: "text-amber-300 bg-amber-400/10 border-amber-400/20 [--dot:var(--color-amber-400)]",
-  resolved: "text-teal-300 bg-teal-500/10 border-teal-500/25 [--dot:var(--color-teal-400)]",
+  open: "bg-rose-400 text-night-950",
+  inProgress: "bg-sky-400 text-night-950",
+  waitingClient: "bg-amber-400 text-night-950",
+  resolved: "bg-teal-400 text-night-950",
 };
 export const priorityTone: Record<Priority, string> = {
   low: "text-slate-400",
@@ -48,8 +48,7 @@ export const priorityTone: Record<Priority, string> = {
 
 export function Badge({ tone, children, className }: { tone: string; children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11.5px] font-medium", tone, className)}>
-      <span className="h-1.5 w-1.5 rounded-full bg-[var(--dot)]" aria-hidden />
+    <span className={cn("inline-flex items-center whitespace-nowrap rounded-md px-2 py-[3px] text-[11.5px] font-semibold leading-none", tone, className)}>
       {children}
     </span>
   );
@@ -263,10 +262,10 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, close
 
 export type SortDir = "asc" | "desc";
 
-export function SortHeader({ label, active, dir, onClick, align = "left", sortLabel }: { label: string; active: boolean; dir: SortDir; onClick: () => void; align?: "left" | "right"; sortLabel: string }) {
+export function SortHeader({ label, active, dir, onClick, align = "left", sortLabel, className }: { label: string; active: boolean; dir: SortDir; onClick: () => void; align?: "left" | "right"; sortLabel: string; className?: string }) {
   const Icon = !active ? ArrowUpDown : dir === "asc" ? ArrowUp : ArrowDown;
   return (
-    <th scope="col" aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"} className={cn("whitespace-nowrap px-4 py-3 font-medium", align === "right" && "text-right")}>
+    <th scope="col" aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"} className={cn("whitespace-nowrap px-4 py-3 font-medium", align === "right" && "text-right", className)}>
       <button onClick={onClick} title={sortLabel} className={cn("group inline-flex items-center gap-1.5 rounded transition-colors hover:text-paper", active && "text-paper", align === "right" && "flex-row-reverse")}>
         {label}
         <Icon className={cn("h-3.5 w-3.5", active ? "text-violet-300" : "text-slate-600 group-hover:text-slate-400")} />
@@ -278,19 +277,53 @@ export function SortHeader({ label, active, dir, onClick, align = "left", sortLa
 export const thClass = "whitespace-nowrap px-4 py-3 font-medium";
 export const tableHeadClass = "sticky top-0 z-[1] border-b border-white/[0.07] bg-night-850 text-left text-[11.5px] uppercase tracking-[0.06em] text-slate-400";
 
-export function Pagination({ page, total, onPage, labels }: { page: number; total: number; onPage: (p: number) => void; labels: { page: string; previous: string; next: string } }) {
-  if (total <= 1) return null;
+export function Pagination({
+  page,
+  total,
+  onPage,
+  labels,
+  count,
+  pageSize,
+}: {
+  page: number;
+  total: number;
+  onPage: (p: number) => void;
+  labels: { page: string; previous: string; next: string; showing: string };
+  count: number;
+  pageSize: number;
+}) {
+  if (count === 0) return null;
+  const from = (page - 1) * pageSize + 1;
+  const to = Math.min(page * pageSize, count);
+  // Compact page list: 1 … p-1 p p+1 … N
+  const nums: (number | "…")[] = [];
+  for (let i = 1; i <= total; i++) {
+    if (i === 1 || i === total || Math.abs(i - page) <= 1) nums.push(i);
+    else if (nums[nums.length - 1] !== "…") nums.push("…");
+  }
+  const btn = "flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-[13px] tabular-nums";
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3 text-[13px] text-slate-400">
-      <span>{labels.page.replace("{p}", String(page)).replace("{t}", String(total))}</span>
-      <div className="flex gap-1">
-        <button onClick={() => onPage(page - 1)} disabled={page <= 1} aria-label={labels.previous} className="rounded-md border border-white/10 p-1.5 hover:bg-white/[0.06] disabled:opacity-40">
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        <button onClick={() => onPage(page + 1)} disabled={page >= total} aria-label={labels.next} className="rounded-md border border-white/10 p-1.5 hover:bg-white/[0.06] disabled:opacity-40">
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] px-4 py-3 text-[13px] text-slate-400 sm:flex-row">
+      <span>{labels.showing.replace("{from}", String(from)).replace("{to}", String(to)).replace("{n}", String(count))}</span>
+      {total > 1 && (
+        <nav aria-label={labels.page.replace("{p}", String(page)).replace("{t}", String(total))} className="flex items-center gap-1">
+          <button onClick={() => onPage(page - 1)} disabled={page <= 1} aria-label={labels.previous} className={cn(btn, "border border-white/10 hover:bg-white/[0.06] disabled:opacity-40")}>
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          {nums.map((n, i) =>
+            n === "…" ? (
+              <span key={`e${i}`} className="px-1 text-slate-500" aria-hidden>…</span>
+            ) : (
+              <button key={n} onClick={() => onPage(n)} aria-current={n === page ? "page" : undefined} className={cn(btn, n === page ? "bg-violet-600 font-semibold text-white" : "text-slate-300 hover:bg-white/[0.06]")}>
+                {n}
+              </button>
+            ),
+          )}
+          <button onClick={() => onPage(page + 1)} disabled={page >= total} aria-label={labels.next} className={cn(btn, "border border-white/10 hover:bg-white/[0.06] disabled:opacity-40")}>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </nav>
+      )}
     </div>
   );
 }

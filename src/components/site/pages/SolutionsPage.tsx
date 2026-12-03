@@ -1,4 +1,5 @@
-import { FolderCheck, ReceiptText, ScanSearch, CalendarClock, Workflow, Cog, Check, X, Building2 } from "lucide-react";
+import { Cog, Check, X, Building2 } from "lucide-react";
+import { serviceIcons as icons } from "../serviceIcons";
 import { PageHero } from "../SectionHeading";
 import { Reveal } from "../Reveal";
 import { CtaBand } from "../CtaBand";
@@ -7,31 +8,20 @@ import { pageHref } from "@/i18n/routes";
 import type { SiteDictionary } from "@/i18n/site";
 import { cn } from "@/lib/cn";
 
-const icons: Record<string, typeof Cog> = {
-  documental: FolderCheck,
-  facturacion: ReceiptText,
-  incidencias: ScanSearch,
-  seguimiento: CalendarClock,
-  procesos: Workflow,
-  automatizacion: Cog,
-};
-
 export function SolutionsPage({ locale, d }: { locale: Locale; d: SiteDictionary }) {
   const s = d.solutions;
   return (
     <>
       <PageHero eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
-      <section className="py-20 sm:py-28">
+      <section className="pb-20 pt-14 sm:pb-28 sm:pt-16">
         <div className="container-site grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {s.services.map((svc, i) => {
             const Icon = icons[svc.id] ?? Cog;
             const available = svc.status === "available";
             return (
-              <Reveal as="article" key={svc.id} delay={(i % 3) * 70} className="surface group flex flex-col p-7 transition-colors hover:border-white/15">
+              <Reveal as="article" id={svc.id} key={svc.id} delay={(i % 3) * 70} className="group flex scroll-mt-28 flex-col rounded-2xl border border-white/[0.09] bg-gradient-to-b from-night-800/90 to-night-850/90 p-7 transition-colors hover:border-violet-500/35">
                 <div className="flex items-start justify-between gap-4">
-                  <span className={cn("flex h-12 w-12 items-center justify-center rounded-xl border", available ? "border-violet-500/30 bg-violet-500/10 text-violet-300" : "border-white/10 bg-white/[0.03] text-slate-400")}>
-                    <Icon className="h-5 w-5" strokeWidth={1.7} />
-                  </span>
+                  <Icon className={cn("h-8 w-8", available ? "text-violet-400" : "text-slate-400")} strokeWidth={1.5} />
                   <span
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-[11px] font-medium",
@@ -41,7 +31,7 @@ export function SolutionsPage({ locale, d }: { locale: Locale; d: SiteDictionary
                     {available ? d.common.available : d.common.inDevelopment}
                   </span>
                 </div>
-                <h2 className="mt-7 text-xl font-semibold text-paper">{svc.title}</h2>
+                <h2 className="mt-6 text-xl font-semibold text-paper">{svc.title}</h2>
                 <p className="mt-2.5 leading-relaxed text-slate-400">{svc.summary}</p>
                 <div className="mt-auto pt-7">
                   <p className="eyebrow !text-slate-500">{s.includesLabel}</p>

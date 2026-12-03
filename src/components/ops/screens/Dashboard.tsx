@@ -2,15 +2,24 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { FileText, ScanSearch, AlertTriangle, FolderOpen, BadgeCheck, CalendarClock, ArrowRight, Table2, BarChart3 } from "lucide-react";
+import { FileText, ScanSearch, AlertTriangle, FolderOpen, BadgeCheck, CalendarClock, ArrowRight, Table2, BarChart3, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { useOps } from "@/features/ops/state/OpsProvider";
-import { invoiceStatuses } from "@/features/ops/domain/types";
+import { type InvoiceStatus } from "@/features/ops/domain/types";
 import { daysFromToday, fmt, lastMonths, monthKey, monthLabel, money, num, relDay, relTime, todayISO, date } from "@/features/ops/lib/format";
 import { opsBase } from "@/i18n/routes";
 import { cn } from "@/lib/cn";
-import { Card, PageHeader, invoiceStatusFill } from "../ui";
-import { DataTable, Legend, TrendArea, series } from "../charts";
+import { Card, PageHeader } from "../ui";
+import { DataTable, Donut, Legend, TrendArea, series } from "../charts";
 import { describeEvent, eventDot } from "../history";
+
+const kpiTone = {
+  violet: { card: "border-violet-500/25 bg-gradient-to-br from-violet-500/[0.14] to-night-850/60 hover:border-violet-400/45", value: "text-paper" },
+  warn: { card: "border-amber-400/20 bg-gradient-to-br from-amber-400/[0.10] to-night-850/60 hover:border-amber-400/40", value: "text-amber-300" },
+  rose: { card: "border-rose-400/20 bg-gradient-to-br from-rose-400/[0.10] to-night-850/60 hover:border-rose-400/40", value: "text-rose-300" },
+  teal: { card: "border-teal-500/25 bg-gradient-to-br from-teal-500/[0.12] to-night-850/60 hover:border-teal-400/45", value: "text-teal-300" },
+  amber: { card: "border-white/[0.08] bg-night-850/80 hover:border-white/15", value: "text-paper" },
+  slate: { card: "border-white/[0.08] bg-night-850/80 hover:border-white/15", value: "text-paper" },
+};
 
 export function Dashboard() {
   const { state, index, t, locale } = useOps();
@@ -46,7 +55,36 @@ export function Dashboard() {
       registered: inv.filter((i) => monthKey(i.issueDate) === k).length,
       accepted: [...acceptedAt.values()].filter((at) => monthKey(at) === k).length,
     }));
-    const distribution = invoiceStatuses.map((s) => ({ s, n: inv.filter((i) => i.status === s).length }));
+    // Snapshot 30 days ago, reconstructed from the history (demo data only).
+    const nowMs = Date.now();
+    const pastMs = nowMs - 30 * 864e5;
+    const prevMs = nowMs - 60 * 864e5;
+    const statusAt = new Map<string, InvoiceStatus>();
+    const history = [...state.history].filter((h) => h.kind === "status").sort((a, b) => a.at.localeCompare(b.at));
+    inv.forEach((i) => new Date(i.createdAt).getTime() <= pastMs && statusAt.set(i.id, "received"));
+    for (const h of history) {
+      if (h.kind !== "status" || new Date(h.at).getTime() > pastMs || !statusAt.has(h.invoiceId)) continue;
+      statusAt.set(h.invoiceId, h.to);
+    }
+    const past = [...statusAt.values()];
+    const inWindow = (iso: string, from: number, to: number) => {
+      const ms = new Date(iso).getTime();
+      return ms > from && ms <= to;
+    };
+    const trend = {
+      registered: { now: inv.filter((i) => inWindow(i.createdAt, pastMs, nowMs)).length, before: inv.filter((i) => inWindow(i.createdAt, prevMs, pastMs)).length },
+      toReview: { before: past.filter((s) => s === "received" || s === "inReview").length },
+      openInc: { before: state.incidents.filter((i) => new Date(i.createdAt).getTime() <= pastMs && (!i.resolvedAt || new Date(i.resolvedAt).getTime() > pastMs)).length },
+      accepted: { before: past.filter((s) => s === "accepted" || s === "closed").length },
+    };
+    const groups: { key: keyof typeof t.dashboard.groups; statuses: InvoiceStatus[]; color: string }[] = [
+      { key: "done", statuses: ["accepted", "closed"], color: series.teal },
+      { key: "submitted", statuses: ["submitted"], color: series.violet },
+      { key: "review", statuses: ["received", "inReview"], color: series.blue },
+      { key: "docs", statuses: ["docsPending"], color: series.amber },
+      { key: "issue", statuses: ["issueDetected", "rejected"], color: series.rose },
+    ];
+    const distribution = groups.map((g) => ({ ...g, n: inv.filter((i) => g.statuses.includes(i.status)).length }));
     return {
       total: inv.length,
       monthCount: inv.filter((i) => monthKey(i.issueDate) === thisMonth).length,
@@ -59,34 +97,56 @@ export function Dashboard() {
       deadlines,
       evolution,
       distribution,
+      trend,
     };
-  }, [state, index, locale]);
+  }, [state, index, locale, t]);
 
-  const kpis = [
-    { label: d.kpi.registered, value: m.total, hint: fmt(d.kpi.registeredHint, { n: m.monthCount }), icon: FileText, href: `${base}/invoices`, accent: "text-violet-300" },
-    { label: d.kpi.toReview, value: m.toReview, hint: d.kpi.toReviewHint, icon: ScanSearch, href: `${base}/invoices?status=inReview`, accent: "text-sky-300" },
-    { label: d.kpi.openIncidents, value: m.openInc, hint: fmt(d.kpi.openIncidentsHint, { n: m.highInc }), icon: AlertTriangle, href: `${base}/incidents`, accent: "text-amber-300" },
-    { label: d.kpi.docsPending, value: m.pendingDocs, hint: fmt(d.kpi.docsPendingHint, { n: m.pendingDocFiles }), icon: FolderOpen, href: `${base}/documents?status=open`, accent: "text-orange-300" },
-    { label: d.kpi.accepted, value: m.accepted, hint: d.kpi.acceptedHint, icon: BadgeCheck, href: `${base}/invoices?status=accepted`, accent: "text-teal-300" },
-    { label: d.kpi.deadlines, value: m.deadlines.length, hint: d.kpi.deadlinesHint, icon: CalendarClock, href: `${base}/follow-up`, accent: "text-rose-300" },
+  type Kpi = { label: string; value: number; before?: number; vs?: string; goodWhenUp?: boolean; hint?: string; icon: typeof FileText; href: string; tone: keyof typeof kpiTone };
+  const kpis: Kpi[] = [
+    { label: d.kpi.registered30, value: m.trend.registered.now, before: m.trend.registered.before, vs: d.kpi.registeredTrendVs, goodWhenUp: true, icon: FileText, href: `${base}/invoices`, tone: "violet" },
+    { label: d.kpi.toReview, value: m.toReview, before: m.trend.toReview.before, vs: d.kpi.trendVs, goodWhenUp: false, icon: ScanSearch, href: `${base}/invoices?status=received,inReview`, tone: "warn" },
+    { label: d.kpi.openIncidents, value: m.openInc, before: m.trend.openInc.before, vs: d.kpi.trendVs, goodWhenUp: false, icon: AlertTriangle, href: `${base}/incidents`, tone: "rose" },
+    { label: d.kpi.accepted, value: m.accepted, before: m.trend.accepted.before, vs: d.kpi.trendVs, goodWhenUp: true, icon: BadgeCheck, href: `${base}/invoices?status=accepted,closed`, tone: "teal" },
+    { label: d.kpi.docsPending, value: m.pendingDocs, hint: fmt(d.kpi.docsPendingHint, { n: m.pendingDocFiles }), icon: FolderOpen, href: `${base}/documents?status=open`, tone: "amber" },
+    { label: d.kpi.deadlines, value: m.deadlines.length, hint: d.kpi.deadlinesHint, icon: CalendarClock, href: `${base}/follow-up`, tone: "slate" },
   ];
-  const maxDist = Math.max(...m.distribution.map((x) => x.n), 1);
+  const total = m.distribution.reduce((a, g) => a + g.n, 0);
+
 
   return (
     <>
       <PageHeader title={d.title} subtitle={d.subtitle} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className="group rounded-xl border border-white/[0.07] bg-night-850/80 p-4 transition-colors hover:border-white/15 hover:bg-night-800">
-            <div className="flex items-center justify-between">
-              <p className="text-[12.5px] leading-tight text-slate-400">{k.label}</p>
-              <k.icon className={cn("h-4 w-4 shrink-0", k.accent)} strokeWidth={1.8} />
-            </div>
-            <p className="mt-3 font-display text-[1.9rem] font-bold leading-none tabular-nums text-paper">{num(k.value, locale)}</p>
-            <p className="mt-2 truncate text-[11.5px] text-slate-500 group-hover:text-slate-400">{k.hint}</p>
-          </Link>
-        ))}
+        {kpis.map((k) => {
+          const tone = kpiTone[k.tone];
+          const delta = k.before === undefined ? null : k.before === 0 ? null : Math.round(((k.value - k.before) / k.before) * 100);
+          const good = delta !== null && delta !== 0 && (delta > 0) === k.goodWhenUp;
+          return (
+            <Link key={k.label} href={k.href} className={cn("group relative overflow-hidden rounded-xl border p-4 transition-colors", tone.card)}>
+              <div className="flex items-start justify-between gap-2">
+                <p className={cn("font-display text-[1.85rem] font-bold leading-none tabular-nums", tone.value)}>{num(k.value, locale)}</p>
+                <k.icon className={cn("h-4 w-4 shrink-0 opacity-80", tone.value)} strokeWidth={1.8} />
+              </div>
+              <p className="mt-2.5 text-[12.5px] leading-tight text-slate-300">{k.label}</p>
+              {k.before !== undefined ? (
+                delta === null ? (
+                  <p className="mt-1.5 truncate text-[11px] text-slate-500">{d.kpi.trendNone}</p>
+                ) : (
+                  <p className="mt-1.5 flex items-center gap-1 truncate text-[11px] text-slate-400">
+                    <span className={cn("inline-flex items-center gap-0.5 font-semibold tabular-nums", delta === 0 ? "text-slate-300" : good ? "text-teal-400" : "text-rose-400")}>
+                      {delta > 0 ? <ArrowUpRight className="h-3 w-3" aria-label={d.kpi.trendUp} /> : delta < 0 ? <ArrowDownRight className="h-3 w-3" aria-label={d.kpi.trendDown} /> : null}
+                      {delta > 0 ? "+" : ""}{delta}%
+                    </span>
+                    <span className="truncate">{k.vs}</span>
+                  </p>
+                )
+              ) : (
+                <p className="mt-1.5 truncate text-[11px] text-slate-500">{k.hint}</p>
+              )}
+            </Link>
+          );
+        })}
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
@@ -114,19 +174,25 @@ export function Dashboard() {
         </Card>
 
         <Card title={d.distribution} desc={d.distributionDesc}>
-          <ul className="space-y-2.5">
-            {m.distribution.map(({ s, n }) => (
-              <li key={s}>
-                <Link href={`${base}/invoices?status=${s}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1.5 rounded-md">
-                  <span className="text-[13px] text-slate-300 group-hover:text-paper">{t.invoiceStatus[s]}</span>
-                  <span className="text-[13px] font-medium tabular-nums text-paper">{n}</span>
-                  <span className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/[0.05]">
-                    <span className="block h-full rounded-full transition-[width] duration-700" style={{ width: `${(n / maxDist) * 100}%`, background: invoiceStatusFill[s] }} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col items-center gap-6 sm:flex-row xl:flex-col 2xl:flex-row">
+            <Donut
+              data={m.distribution.map((g) => ({ label: d.groups[g.key], value: g.n, color: g.color }))}
+              centerValue={num(total, locale)}
+              centerLabel={d.donutTotal}
+            />
+            <ul className="w-full flex-1 space-y-1">
+              {m.distribution.map((g) => (
+                <li key={g.key}>
+                  <Link href={`${base}/invoices?status=${g.statuses.join(",")}`} className="group flex items-center gap-2.5 rounded-md px-2 py-1.5 hover:bg-white/[0.04]">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: g.color }} aria-hidden />
+                    <span className="flex-1 text-[12.5px] text-slate-300 group-hover:text-paper">{d.groups[g.key]}</span>
+                    <span className="text-[12.5px] font-medium tabular-nums text-paper">{g.n}</span>
+                    <span className="w-12 text-right text-[11.5px] tabular-nums text-slate-500">{total ? ((g.n / total) * 100).toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : 0}%</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Card>
       </div>
 

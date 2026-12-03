@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Building2, FileCheck2, ListChecks, Users, SlidersHorizontal, Plus, Trash2, RotateCcw, ShieldAlert } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { useToast } from "@/components/ui/Toast";
@@ -21,6 +21,16 @@ export function Settings() {
   const { t } = useOps();
   const [tab, setTab] = useState<Tab>("company");
   const s = t.settings;
+  // Deep link: /settings#preferences (used by the top bar profile link).
+  useEffect(() => {
+    const sync = () => {
+      const h = window.location.hash.slice(1);
+      if (h in s.tabs) setTab(h as Tab);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [s.tabs]);
   return (
     <>
       <PageHeader title={s.title} subtitle={s.subtitle} />

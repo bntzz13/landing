@@ -3,8 +3,10 @@ import {
   ArrowRight, ArrowUpRight, FileWarning, Hash, ClipboardList, FileX, AlertCircle, Clock, Network,
   Eye, Repeat, Crosshair, UserCheck, CalendarCheck, TrendingUp, Check,
 } from "lucide-react";
-import { HeroVisual } from "@/components/site/HeroVisual";
+import { HeroVisual, HeroWaves } from "@/components/site/HeroVisual";
+import { serviceIcons } from "@/components/site/serviceIcons";
 import { PanelPreview } from "@/components/site/PanelPreview";
+import { LaptopFrame } from "@/components/site/LaptopFrame";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -43,22 +45,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-[68px]">
-        <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,black,transparent)]" aria-hidden />
-        <div className="container-site relative grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-6 lg:py-28">
+      <section className="relative overflow-hidden pt-[72px]">
+        <HeroWaves />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-night-900" aria-hidden />
+        <div className="container-site relative grid items-center gap-6 pb-10 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-6 lg:pb-14 lg:pt-24">
           <div className="lg:col-span-7">
-            <p className="eyebrow animate-rise flex items-center gap-3">
-              <span className="h-px w-6 bg-gradient-to-r from-violet-500 to-teal-500" aria-hidden />
-              {h.hero.eyebrow}
-            </p>
-            <h1 className="animate-rise mt-6 font-display text-[2.9rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-paper sm:text-6xl lg:text-[5rem]" style={{ animationDelay: "80ms" }}>
+            <h1 className="animate-rise font-display text-[2.9rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-paper sm:text-6xl lg:text-[4.4rem] lg:[&>span]:whitespace-nowrap xl:text-[4.75rem]" style={{ animationDelay: "80ms" }}>
               {h.hero.title.split(". ").map((part, i, arr) => (
-                <span key={i} className="block">
-                  {i === arr.length - 1 ? (
-                    <span className="bg-gradient-to-r from-violet-400 via-[#8f8bff] to-teal-400 bg-clip-text text-transparent">{part}</span>
-                  ) : (
-                    `${part}.`
-                  )}
+                <span key={i} className={i === arr.length - 1 ? "block text-violet-400" : "block"}>
+                  {i === arr.length - 1 ? part : `${part}.`}
                 </span>
               ))}
             </h1>
@@ -66,26 +61,36 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {h.hero.subtitle}
             </p>
             <div className="animate-rise mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
-              <Link href="#descubrir" className={buttonClass({ size: "lg" })}>
+              <Link href="#descubrir" className={buttonClass({ variant: "white", size: "lg", className: "px-7" })}>
                 {h.hero.primary} <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href={pageHref(locale, "contact")} className={buttonClass({ variant: "secondary", size: "lg" })}>
+              <Link href={pageHref(locale, "contact")} className={buttonClass({ variant: "violetOutline", size: "lg", className: "px-7" })}>
                 {h.hero.secondary}
               </Link>
             </div>
           </div>
-          <div className="relative lg:col-span-5">
-            <HeroVisual tags={h.hero.tags} />
-            <p className="absolute bottom-0 right-0 text-[10px] uppercase tracking-[0.16em] text-slate-500">{h.hero.demoTag}</p>
+          <div className="relative hidden sm:block lg:col-span-5">
+            <HeroVisual />
           </div>
         </div>
-        <div className="border-y border-white/[0.06] bg-night-950/50">
-          <div className="container-site flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:gap-6">
-            <span className="eyebrow shrink-0 !text-violet-300">{h.hero.focusLabel}</span>
-            <span className="hidden h-4 w-px bg-white/10 sm:block" aria-hidden />
-            <p className="text-sm text-slate-300">{h.hero.focus}</p>
-          </div>
-        </div>
+        <nav aria-label={h.hero.stripLabel} className="relative">
+          <ul className="container-site grid grid-cols-2 gap-x-4 gap-y-5 pb-12 pt-4 sm:grid-cols-3 lg:grid-cols-5 lg:pb-16">
+            {d.solutions.services.slice(0, 5).map((svc, i) => {
+              const Icon = serviceIcons[svc.id];
+              const [first, rest] = h.hero.strip[i].split("|");
+              return (
+                <li key={svc.id}>
+                  <Link href={`${pageHref(locale, "solutions")}#${svc.id}`} className="group flex items-center gap-3.5 rounded-xl py-1 text-[13.5px] leading-snug text-slate-300 transition-colors hover:text-paper">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/[0.08] text-violet-300 transition-colors group-hover:border-violet-400/50">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
+                    </span>
+                    <span>{first}<br />{rest}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </section>
 
       {/* 1. PROBLEMS */}
@@ -190,7 +195,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <p className="mt-4 text-xs text-slate-500">{h.panel.note}</p>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={120}>
-            <PanelPreview t={d.preview} demoLabel={d.common.demoData} />
+            <LaptopFrame>
+              <PanelPreview t={d.preview} demoLabel={d.common.demoData} />
+            </LaptopFrame>
           </Reveal>
         </div>
       </section>

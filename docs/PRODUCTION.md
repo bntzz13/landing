@@ -4,7 +4,7 @@ Lista de trabajo para pasar del prototipo a un servicio que maneje datos reales 
 
 ## 1. Marca y contenido
 
-- [ ] **P0** Sustituir el símbolo por el **logotipo oficial** (SVG) y revisar favicon e imagen OG.
+- [ ] **P0** Sustituir el símbolo reconstruido desde las maquetas por el **logotipo oficial** (SVG) y revisar favicon e imagen OG.
 - [ ] **P0** Confirmar dominio y configurar `NEXT_PUBLIC_SITE_URL`.
 - [ ] **P1** Datos de contacto reales (correo, teléfono, dirección, razón social, CIF) — hoy no se muestran por no existir.
 - [ ] **P1** Perfiles sociales, si existen (no se han inventado).
