@@ -1,0 +1,377 @@
+import type { SiteDictionary } from "./es";
+
+/** Corporate website copy — English. Must mirror the shape of es.ts. */
+const en: SiteDictionary = {
+  meta: {
+    siteTitle: "ANTEBIC — Technology & Business Systems",
+    home: {
+      title: "ANTEBIC — Administrative process and B2B invoicing management",
+      description:
+        "ANTEBIC organises documentation, detects issues and prepares invoice follow-up for industrial maintenance and technical service companies that work with large clients.",
+    },
+    solutions: {
+      title: "Solutions — Document management and B2B invoice control | ANTEBIC",
+      description:
+        "Document management, B2B invoice control, issue detection, acceptance follow-up and administrative process organisation, always with human oversight.",
+    },
+    howItWorks: {
+      title: "How it works — Our working process | ANTEBIC",
+      description:
+        "We analyse how your company works, identify problem areas, organise documentation, log issues, prepare follow-ups and measure results.",
+    },
+    demo: {
+      title: "Demo — ANTEBIC Operations panel | ANTEBIC",
+      description:
+        "Discover ANTEBIC Operations, the operations panel we use to organise invoices, documentation, issues and follow-ups. Demo with fictitious data.",
+    },
+    contact: {
+      title: "Contact — Request a consultation | ANTEBIC",
+      description: "Tell us how you currently manage invoicing and documentation with large clients. We will assess whether ANTEBIC is a good fit.",
+    },
+    privacy: {
+      title: "Privacy and prototype status | ANTEBIC",
+      description: "Information about data handling in this preliminary version of the ANTEBIC website.",
+    },
+  },
+
+  common: {
+    skipToContent: "Skip to content",
+    language: "Language",
+    menu: "Menu",
+    close: "Close",
+    demoData: "Fictitious demo data",
+    prototypeBadge: "Preview version",
+    learnMore: "Learn more",
+    available: "Available",
+    inDevelopment: "In development",
+  },
+
+  nav: {
+    home: "Home",
+    solutions: "Solutions",
+    howItWorks: "How it works",
+    demo: "Demo",
+    contact: "Contact",
+    cta: "Request a consultation",
+    openDemo: "Open the demo",
+  },
+
+  home: {
+    hero: {
+      eyebrow: "Technology & Business Systems",
+      title: "Your business. Better connected.",
+      subtitle: "We turn complex business processes into clearer, better organised and more efficient operations.",
+      primary: "Discover ANTEBIC",
+      secondary: "Request a consultation",
+      focusLabel: "First service",
+      demoTag: "Fictitious example",
+      focus: "Administrative process and B2B invoicing management for technical and industrial suppliers.",
+      tags: [
+        { label: "Purchase order PO-48213", state: "Reference verified", tone: "teal" },
+        { label: "Work report PT-0187", state: "Awaiting signature", tone: "amber" },
+        { label: "Invoice FV-2026-0412", state: "Submitted", tone: "violet" },
+      ],
+    },
+    problems: {
+      eyebrow: "The problem",
+      title: "Invoicing large clients rarely fails because of the work. It fails on the details.",
+      intro:
+        "Industrial maintenance, electrical installation, industrial refrigeration and technical service companies deliver the work, yet the invoice gets stuck in administrative processes that drain time and attention.",
+      items: [
+        { title: "Incomplete documentation", text: "A missing signed work report, delivery note or receipt, and the file cannot move forward." },
+        { title: "Wrong purchase order references", text: "A wrong or missing PO number is enough for the invoice not to be processed." },
+        { title: "Pending work reports", text: "Finished jobs whose paperwork is still to be collected, signed or sent." },
+        { title: "Rejected invoices", text: "Rejections that force you to correct, resubmit and restart the whole cycle." },
+        { title: "Administrative issues", text: "Discrepancies in amounts, tax details or cost centres that nobody owns." },
+        { title: "Acceptance without follow-up", text: "Submitted invoices with no clear status and no defined next action." },
+        { title: "Scattered channels and portals", text: "Each client has its own portal, format and contact person. Information ends up fragmented." },
+      ],
+    },
+    how: {
+      eyebrow: "How it works",
+      title: "A managed service, backed by our own system.",
+      intro:
+        "ANTEBIC combines a team that manages your administrative processes with an operations panel where every invoice, document and issue has a status and an owner.",
+      steps: [
+        { title: "We receive and register", text: "Each invoice and its documents go into a single file with a clear status." },
+        { title: "We review and detect", text: "We check references, required documents and details before the client rejects them." },
+        { title: "We correct and submit", text: "We prepare the necessary corrections and confirm them with your team before acting." },
+        { title: "We follow up until acceptance", text: "We log every contact, schedule the next one and keep the status up to date." },
+      ],
+      cta: "See the full process",
+    },
+    benefits: {
+      eyebrow: "Operational benefits",
+      title: "What changes day to day.",
+      items: [
+        { title: "Visibility of every file", text: "Know the status of each invoice and what is missing for it to move forward." },
+        { title: "Less repeated work", text: "Issues are logged once, with their cause and next action." },
+        { title: "A single point of control", text: "Information from different clients and portals organised under the same criteria." },
+        { title: "Decisions with human oversight", text: "Nothing is sent or corrected without review. Technology organises; people decide." },
+        { title: "Dated follow-up", text: "Every submitted invoice has a last contact and a next follow-up date." },
+        { title: "A basis for improvement", text: "Data on issue types and resolution times to fix problems at their source." },
+      ],
+    },
+    panel: {
+      eyebrow: "Operations panel",
+      title: "ANTEBIC Operations",
+      text: "The panel where we organise invoices, documentation, issues and follow-ups. Every change is recorded in the file history.",
+      bullets: [
+        "Clear statuses for every invoice",
+        "Documentation linked to each file",
+        "Issue log with owner and next action",
+        "Acceptance follow-up with dates",
+      ],
+      cta: "Explore the demo",
+      note: "The demo uses fictitious data only.",
+    },
+    method: {
+      eyebrow: "Our method",
+      title: "The principles we work by.",
+      items: [
+        { title: "Understand first", text: "Before proposing changes, we analyse how your company works today and with which clients." },
+        { title: "Order before automation", text: "Automating a messy process only speeds up the mess. We structure first." },
+        { title: "Human oversight", text: "Every correction and every relevant communication is reviewed before it is carried out." },
+        { title: "Transparency", text: "You see what we see: statuses, issues, history and next actions." },
+        { title: "Measure to improve", text: "We agree with you which indicators matter and review them regularly." },
+      ],
+    },
+    cta: {
+      title: "Let’s talk about how you handle invoicing today.",
+      text: "A first conversation to understand your situation and assess whether ANTEBIC can help. No commitment.",
+      primary: "Request a consultation",
+      secondary: "See the demo",
+    },
+  },
+
+  solutions: {
+    eyebrow: "Solutions",
+    title: "Services to organise, control and follow up your administrative processes.",
+    intro:
+      "We start where most time is lost: documentation and invoicing with large clients. Every service is delivered with human oversight and supported by the ANTEBIC Operations panel.",
+    includesLabel: "Includes",
+    services: [
+      {
+        id: "documental",
+        title: "Document management",
+        summary: "Every invoice with its complete file: purchase order, work reports, delivery notes and receipts.",
+        includes: ["Documents classified by type and file", "Tracking of pending and validated documents", "Document rules per client"],
+        status: "available",
+      },
+      {
+        id: "facturacion",
+        title: "B2B invoice control",
+        summary: "Each invoice reviewed before submission to reduce avoidable errors.",
+        includes: ["Check of PO numbers and references", "Verification of amounts and client details", "Status tracking for every invoice"],
+        status: "available",
+      },
+      {
+        id: "incidencias",
+        title: "Issue detection",
+        summary: "Identifying and logging the issues that block an invoice.",
+        includes: ["Classification by type and priority", "Defined owner and next action", "Corrections prepared for your approval"],
+        status: "available",
+      },
+      {
+        id: "seguimiento",
+        title: "Acceptance follow-up",
+        summary: "Administrative follow-up of submitted invoices until their final status is known.",
+        includes: ["Log of every contact made", "Scheduled next follow-up date", "Notes and pending actions"],
+        status: "available",
+      },
+      {
+        id: "procesos",
+        title: "Administrative process organisation",
+        summary: "A clear flow: who does what, with which documents and when.",
+        includes: ["Map of the current process", "Shared statuses and criteria", "Improvement recommendations"],
+        status: "available",
+      },
+      {
+        id: "automatizacion",
+        title: "Automation of repetitive tasks",
+        summary: "Gradual automation of specific tasks once the process is in order. Assessed case by case and always with human oversight.",
+        includes: ["Identification of candidate tasks", "Automation designed with your team", "Phased rollout"],
+        status: "inDevelopment",
+      },
+    ],
+    scope: {
+      title: "What we are not",
+      text: "To avoid any confusion, it is worth being clear from the start. ANTEBIC is not:",
+      items: ["A bank", "A financing company", "Accounting software", "A legal debt collection agency", "A platform that guarantees invoice payment"],
+    },
+    audience: {
+      title: "Who we work with",
+      text: "Spanish companies that supply large corporations, particularly in:",
+      items: ["Industrial maintenance", "Electrical installations", "Industrial refrigeration", "Technical services"],
+    },
+  },
+
+  howItWorks: {
+    eyebrow: "How it works",
+    title: "A six-step process, from your current situation to measured results.",
+    intro: "Every company works differently. That is why the service starts with an analysis and adapts to your clients, portals and volume.",
+    doLabel: "What we do",
+    outputLabel: "Outcome",
+    steps: [
+      {
+        title: "We analyse how your company works",
+        text: "We review the current workflow with your team: clients, channels, portals, document types and the people involved.",
+        output: "Map of the current process",
+      },
+      {
+        title: "We identify the problem areas",
+        text: "We pinpoint where invoices get stuck: documentation, references, deadlines or communication with the client.",
+        output: "Prioritised list of problems",
+      },
+      {
+        title: "We organise the documentation",
+        text: "We define which documents each client requires and link each one to its file in the panel.",
+        output: "Document rules and organised files",
+      },
+      {
+        title: "We log and classify issues",
+        text: "Each issue is recorded with type, priority, owner, status and next action.",
+        output: "Traceable issue log",
+      },
+      {
+        title: "We prepare follow-ups and actions",
+        text: "We prepare corrections and communications, confirm them with your team and schedule follow-ups.",
+        output: "Follow-up schedule with dates",
+      },
+      {
+        title: "We measure results",
+        text: "We regularly review the agreed indicators: issues by type, resolution times and acceptance status.",
+        output: "Periodic report and improvement proposals",
+      },
+    ],
+    human: {
+      title: "Human oversight at every step",
+      text: "Technology helps us organise and detect. Decisions, corrections and communications with your clients are always reviewed by a person.",
+    },
+    needs: {
+      title: "What we need from your company",
+      items: [
+        "A contact person in your administration team",
+        "An overview of the clients and channels you work with",
+        "Agreed access to the necessary documentation, under the security conditions we define together",
+      ],
+    },
+  },
+
+  demo: {
+    eyebrow: "Demo",
+    title: "ANTEBIC Operations, the panel where the work happens.",
+    intro:
+      "An interactive demo of the operations panel. You can browse, filter, open invoices, change statuses, log issues and export data.",
+    cta: "Open the demo",
+    disclaimerTitle: "About this demo",
+    disclaimer: [
+      "All data is fictitious: companies, invoices, amounts and people.",
+      "Changes are saved only in your browser and can be reset at any time.",
+      "There is no connection to client portals, email or invoicing systems.",
+      "Do not upload or enter real information.",
+    ],
+    modulesTitle: "What you can explore",
+    modules: [
+      { title: "Dashboard", text: "Indicators, monthly trends, status distribution and recent activity." },
+      { title: "Invoices", text: "Search, filters, sorting, detail view, history and status changes." },
+      { title: "Documentation", text: "Documents for each file, classification and validation." },
+      { title: "Issues", text: "Logging with type, priority, owner and next action." },
+      { title: "Follow-up", text: "Invoices pending acceptance, contacts and next dates." },
+      { title: "Reports", text: "Metrics on issues, resolution times and activity." },
+    ],
+  },
+
+  contact: {
+    eyebrow: "Contact",
+    title: "Request a consultation.",
+    intro: "Briefly tell us how you currently handle invoicing with large clients. We will review your case and get back to you to see whether we can help.",
+    nextTitle: "What happens next",
+    next: ["We review the information you send us.", "We contact you for a first conversation.", "If it is a good fit, we propose an initial analysis of your process."],
+    form: {
+      name: "Name",
+      company: "Company",
+      email: "Email",
+      phone: "Phone",
+      optional: "optional",
+      volume: "Approximate monthly invoices",
+      volumePlaceholder: "Select a range",
+      volumes: { lt50: "Fewer than 50", "50-200": "50 to 200", "200-500": "200 to 500", gt500: "More than 500" },
+      problem: "Describe the problem",
+      problemPlaceholder: "For example: rejections due to PO numbers, pending work reports, several client portals…",
+      consent: "I have read the privacy information and agree to these details being used to answer my request.",
+      privacyLink: "Privacy information",
+      submit: "Send request",
+      sending: "Sending…",
+      noRealDocs: "Do not attach or include real invoices or documents in this form.",
+    },
+    errors: {
+      required: "This field is required.",
+      email: "Enter a valid email address.",
+      phone: "Enter a valid phone number.",
+      minProblem: "Describe the problem in at least 20 characters.",
+      maxLength: "The text is too long.",
+      consent: "You must agree in order to send the request.",
+      generic: "The request could not be sent. Please check the details and try again.",
+      summary: "Please review the highlighted fields.",
+    },
+    success: {
+      title: "Request received",
+      text: "Thank you. We have received your request and will review it.",
+      prototype:
+        "Preview version: the form validates your details but is not yet connected to any mailbox or database. The request is not stored.",
+      again: "Send another request",
+    },
+  },
+
+  privacy: {
+    eyebrow: "Privacy",
+    title: "Privacy and status of this version",
+    updated: "Preliminary version of the website",
+    sections: [
+      {
+        title: "Website status",
+        text: "This website is a preliminary version of ANTEBIC. Some legal elements, such as the full legal notice and the final privacy policy, are pending drafting and professional review before the official launch.",
+      },
+      {
+        title: "Contact form",
+        text: "In this version, the form validates the details entered but does not send them to any mailbox or store them in any database. Do not enter confidential information or real documents.",
+      },
+      {
+        title: "Panel demo",
+        text: "The ANTEBIC Operations demo runs on fictitious data. Any changes you make are stored only in your browser’s local storage and can be deleted from the demo itself.",
+      },
+      {
+        title: "Cookies and third parties",
+        text: "This website does not use analytics or advertising cookies and does not load third-party scripts or fonts. Fonts are served from this website.",
+      },
+    ],
+  },
+
+  footer: {
+    tagline: "Technology and systems for better connected business processes.",
+    company: "Company",
+    product: "Product",
+    legal: "Legal",
+    privacy: "Privacy",
+    rights: "All rights reserved.",
+    prototype: "Preview version. The demo uses fictitious data.",
+  },
+
+  notFound: {
+    title: "Page not found",
+    text: "The page you are looking for does not exist or has moved.",
+    back: "Back to home",
+  },
+
+  preview: {
+    window: "ANTEBIC Operations · demo",
+    kpis: ["Registered invoices", "Open issues", "Pending acceptance"],
+    statusTitle: "Invoice status",
+    activityTitle: "Recent activity",
+    activity: ["Invoice marked as submitted", "Issue logged: wrong purchase order", "Work report validated"],
+    statuses: ["Accepted", "Submitted", "In review", "Issue"],
+  },
+};
+
+export default en;

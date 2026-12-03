@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * ANTEBIC design tokens
+ * night #080D20 · violet #795BFF · teal #23C9B2 · white #F4F5FA · slate (secondary text)
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night-950: #050817;
+  --color-night-900: #080d20;
+  --color-night-850: #0b112a;
+  --color-night-800: #0f1633;
+  --color-night-700: #161e42;
+  --color-night-600: #1f2952;
+  --color-night-500: #2b3666;
+
+  --color-violet-300: #b6a6ff;
+  --color-violet-400: #9a82ff;
+  --color-violet-500: #795bff;
+  --color-violet-600: #6644f0;
+  --color-violet-700: #5233d1;
+
+  --color-teal-300: #7de6d6;
+  --color-teal-400: #4cd8c4;
+  --color-teal-500: #23c9b2;
+  --color-teal-600: #18a693;
+
+  --color-paper: #f4f5fa;
+
+  --color-slate-200: #d5d9e8;
+  --color-slate-300: #b4bbd3;
+  --color-slate-400: #8e97b5;
+  --color-slate-500: #6c7596;
+  --color-slate-600: #4f587a;
+
+  --color-amber-400: #f5b942;
+  --color-rose-400: #f2667f;
+  --color-sky-400: #5aa9f7;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-night-900 text-paper font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgb(121 91 255 / 0.45);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* Thin, discreet scrollbars for the panel */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-night-600) transparent;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-teal-400;
+  }
+  .hairline {
+    border-color: rgb(244 245 250 / 0.08);
+  }
+  .surface {
+    @apply rounded-2xl border bg-night-850/70;
+    border-color: rgb(244 245 250 / 0.07);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(244 245 250 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(244 245 250 / 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .field {
+    @apply w-full rounded-lg border bg-night-900/80 px-3.5 py-2.5 text-sm text-paper placeholder:text-slate-500 transition-colors;
+    border-color: rgb(244 245 250 / 0.1);
+  }
+  .field:hover {
+    border-color: rgb(244 245 250 / 0.18);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-violet-500);
+    box-shadow: 0 0 0 3px rgb(121 91 255 / 0.2);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-rose-400);
+  }
+}
+
+/* Motion: discreet reveal; disabled for users who prefer reduced motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.animate-rise { animation: rise 0.8s var(--ease-out-soft) both; }
+.animate-fade { animation: fade 0.25s ease-out both; }
+.animate-pop { animation: pop 0.28s var(--ease-out-soft) both; }
+.animate-slide-in-right { animation: slide-in-right 0.32s var(--ease-out-soft) both; }
+.animate-pulse-soft { animation: pulse-soft 3.2s ease-in-out infinite; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-out-soft), transform 0.8s var(--ease-out-soft); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Codes (invoice numbers, POs, file names) never wrap inside tables */
+table .font-mono { white-space: nowrap; }

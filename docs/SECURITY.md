@@ -1,0 +1,37 @@
+# Seguridad y protección de datos — estado actual
+
+Este documento distingue con claridad **lo que está implementado** de **lo que no existe todavía**. Ninguna parte del sitio ni del panel afirma tener cifrado, autenticación o cumplimiento RGPD.
+
+## Implementado y verificado
+
+| Medida | Dónde |
+|---|---|
+| Solo datos ficticios en la demo; avisos visibles en el panel, el formulario de alta y la página de demostración | `seed.ts`, `OpsShell.tsx`, i18n |
+| Sin claves API, secretos ni credenciales en el código | Repositorio completo; `.env*` en `.gitignore` |
+| Sin acceso a portales de terceros ni integraciones simuladas | — |
+| Cabeceras: CSP estricta (`default-src 'self'`, sin orígenes externos), `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; `X-Powered-By` desactivado | `next.config.ts` |
+| Panel excluido de buscadores (`noindex` en metadatos y cabecera `X-Robots-Tag`, `Disallow` en robots.txt) | `operations/layout.tsx`, `next.config.ts`, `robots.ts` |
+| Formulario de contacto: validación en cliente **y** servidor con las mismas reglas, límites de longitud, tamaño máximo de petición, solo `application/json`, campo trampa anti-bots | `lib/contact.ts`, `api/contact/route.ts` |
+| Exportación CSV protegida frente a inyección de fórmulas (celdas que empiezan por `= + - @` se neutralizan) | `features/ops/lib/csv.ts` |
+| Sin cookies, analítica ni scripts/fuentes de terceros | Fuentes autoalojadas |
+| React escapa todo el contenido introducido por el usuario; no se usa `dangerouslySetInnerHTML` salvo para el JSON-LD estático | — |
+| 0 vulnerabilidades conocidas en dependencias (`npm audit`) en la fecha de entrega | `package-lock.json` |
+
+## NO implementado (no afirmar lo contrario)
+
+- **Autenticación y autorización.** Los usuarios y roles del panel son ficticios y no restringen nada.
+- **Almacenamiento en servidor y cifrado.** Los datos del panel están en `localStorage` del navegador, sin cifrar. Cualquier persona con acceso al navegador puede verlos.
+- **Envío de formularios.** El formulario de contacto no reenvía ni guarda datos.
+- **Cumplimiento RGPD/LOPDGDD.** No hay política de privacidad definitiva, registro de actividades de tratamiento, contratos de encargado ni análisis de riesgos.
+- **Límite de peticiones** en `/api/contact`.
+- **Registro de auditoría** inalterable, copias de seguridad, monitorización.
+
+## Notas sobre la CSP
+
+Next.js inserta scripts en línea para hidratar la página, por lo que `script-src` incluye `'unsafe-inline'`. En producción conviene pasar a una **CSP con nonce** generada en `proxy.ts` (ver documentación de Next.js «Content Security Policy») y eliminar `'unsafe-inline'`. Al no cargar ningún origen externo, el riesgo actual es bajo.
+
+## Separación prototipo / producción
+
+- `siteConfig.prototype = true` (`src/config/site.ts`) activa los avisos honestos (formulario no conectado, datos ficticios).
+- El panel solo usa `LocalDemoRepository`. Una versión de producción debe sustituirlo por un repositorio contra API autenticada y **no** debe reutilizar el almacenamiento local para datos reales.
+- Recomendación: desplegar el panel real en un subdominio propio (p. ej. `app.`), separado de la web pública y de esta demo.
