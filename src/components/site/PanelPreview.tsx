@@ -16,7 +16,7 @@ export function PanelPreview({ t, demoLabel }: { t: SiteDictionary["preview"]; d
 
   return (
     <div className="relative" aria-label={t.window} role="img">
-      <div className="absolute -inset-6 rounded-[28px] bg-gradient-to-br from-violet-500/20 via-transparent to-teal-500/15 blur-2xl" aria-hidden />
+      <div className="absolute -inset-4 rounded-[28px] sm:-inset-6 bg-gradient-to-br from-violet-500/20 via-transparent to-teal-500/15 blur-2xl" aria-hidden />
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-night-900 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)]">
         {/* window bar */}
         <div className="flex items-center justify-between border-b border-white/[0.07] bg-night-850 px-4 py-2.5">
