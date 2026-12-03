@@ -308,6 +308,8 @@ const en: SiteDictionary = {
       consent: "You must agree in order to send the request.",
       generic: "The request could not be sent. Please check the details and try again.",
       summary: "Please review the highlighted fields.",
+      rateLimited: "You have sent several requests in a row. Please wait a few minutes and try again.",
+      delivery: "Your request could not be sent due to a technical problem. Please try again in a few minutes.",
     },
     success: {
       title: "Request received",
@@ -330,6 +332,8 @@ const en: SiteDictionary = {
       {
         title: "Contact form",
         text: "In this version, the form validates the details entered but does not send them to any mailbox or store them in any database. Do not enter confidential information or real documents.",
+        textConnected:
+          "Form data is emailed to the ANTEBIC team so we can reply to your request. Sending is handled by Resend, Inc. (an email provider based in the USA). This website does not store the data in any database. Please do not enter confidential information or real documents.",
       },
       {
         title: "Panel demo",

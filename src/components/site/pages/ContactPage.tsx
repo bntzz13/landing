@@ -12,7 +12,7 @@ export function ContactPage({ locale, d }: { locale: Locale; d: SiteDictionary }
       <section className="py-16 sm:py-24">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <ContactForm t={c} privacyHref={pageHref(locale, "privacy")} />
+            <ContactForm t={c} locale={locale} privacyHref={pageHref(locale, "privacy")} />
           </div>
           <aside className="lg:col-span-4 lg:col-start-9">
             <h2 className="font-display text-lg font-semibold text-paper">{c.nextTitle}</h2>

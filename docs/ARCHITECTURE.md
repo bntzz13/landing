@@ -21,7 +21,7 @@ src/
 │   │   │   └── documents | incidents | follow-up | reports | settings
 │   │   ├── opengraph-image.tsx     imagen OG por idioma
 │   │   └── not-found.tsx
-│   ├── api/contact/route.ts        validación servidor del formulario
+│   ├── api/contact/route.ts        validación servidor y envío del formulario
 │   ├── sitemap.ts · robots.ts · icon.svg · globals.css
 ├── proxy.ts                        redirección / → /es | /en (Accept-Language)
 ├── config/site.ts                  URL base, modo prototipo
@@ -40,7 +40,7 @@ src/
 │   ├── data/repository.ts          interfaz OpsRepository + implementación local
 │   ├── state/OpsProvider.tsx       estado, acciones, índices derivados
 │   └── lib/format.ts · csv.ts      formato por idioma, exportación CSV segura
-└── lib/                            utilidades (cn, metadatos SEO, validación de contacto)
+└── lib/                            utilidades (cn, metadatos SEO, validación y envío de contacto)
 ```
 
 ## Internacionalización
@@ -72,7 +72,7 @@ Pantallas ──useOps()──▶ OpsProvider ──▶ OpsRepository
 3. Autenticación y roles: sesión en servidor (cookies `HttpOnly`, `Secure`, `SameSite`), comprobación de rol **en cada endpoint**, aislamiento por cliente (`tenant_id` en todas las tablas y consultas).
 4. Documentos: almacenamiento de objetos privado con URLs firmadas de corta duración; escaneo antivirus; nunca rutas públicas.
 5. Correo e integraciones (sistemas de facturación, n8n): siempre desde el servidor, con credenciales en variables de entorno de servidor o gestor de secretos, webhooks firmados y colas con reintentos. **Nunca desde el navegador.**
-6. Formulario de contacto: implementar `deliverLead()` en `api/contact/route.ts` (correo transaccional o CRM) y añadir límite de peticiones.
+6. Formulario de contacto: ya envía con Resend (`lib/contact-delivery.ts`). Para un CRM, añadir la llamada en `deliverLead()`; para un límite estricto, usar un almacén compartido.
 
 ## Decisiones
 

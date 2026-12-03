@@ -24,9 +24,11 @@ Lista de trabajo para pasar del prototipo a un servicio que maneje datos reales 
 
 ## 3. Formulario de contacto
 
-- [ ] **P0** Implementar `deliverLead()` (correo transaccional o CRM) con credenciales **solo en servidor**.
-- [ ] **P0** Poner `siteConfig.prototype = false` y retirar los avisos de prototipo cuando el envío funcione.
-- [ ] **P1** Límite de peticiones por IP y protección anti-bots adicional respetuosa con la privacidad.
+- [x] Envío por correo con Resend desde el servidor (`lib/contact-delivery.ts`).
+- [ ] **P0** Verificar el dominio en Resend (SPF/DKIM) y configurar `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` en el hosting.
+- [ ] **P0** Aceptar el acuerdo de tratamiento de datos (DPA) de Resend y reflejar en la política de privacidad la transferencia internacional (Resend tiene sede en EE. UU.).
+- [ ] **P0** Poner `siteConfig.prototype = false` cuando el resto de avisos ya no apliquen.
+- [ ] **P1** Límite de peticiones compartido (Redis/KV) y protección anti-bots adicional respetuosa con la privacidad (el actual es en memoria).
 - [ ] **P1** Correo de acuse de recibo y registro del consentimiento (fecha, versión del texto).
 
 ## 4. Backend y datos
@@ -75,4 +77,4 @@ Lista de trabajo para pasar del prototipo a un servicio que maneje datos reales 
 
 ## Despliegue
 
-La aplicación necesita un entorno Node.js (route handler `/api/contact` y `proxy.ts`): Vercel, un contenedor o cualquier hosting Node. Variables: `NEXT_PUBLIC_SITE_URL` (pública). Los secretos futuros **nunca** deben llevar el prefijo `NEXT_PUBLIC_`.
+La aplicación necesita un entorno Node.js (route handler `/api/contact` y `proxy.ts`): Vercel, un contenedor o cualquier hosting Node. Variables: `NEXT_PUBLIC_SITE_URL` (pública); `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (servidor). Los secretos futuros **nunca** deben llevar el prefijo `NEXT_PUBLIC_`.

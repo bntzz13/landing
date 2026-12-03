@@ -318,6 +318,8 @@ const es = {
       consent: "Debe aceptar para poder enviar la solicitud.",
       generic: "No se ha podido enviar la solicitud. Revise los datos e inténtelo de nuevo.",
       summary: "Revise los campos marcados.",
+      rateLimited: "Ha enviado varias solicitudes seguidas. Espere unos minutos e inténtelo de nuevo.",
+      delivery: "No se ha podido enviar la solicitud por un problema técnico. Inténtelo de nuevo en unos minutos.",
     },
     success: {
       title: "Solicitud recibida",
@@ -340,6 +342,8 @@ const es = {
       {
         title: "Formulario de contacto",
         text: "En esta versión, el formulario valida los datos introducidos, pero no los envía a ningún buzón ni los guarda en ninguna base de datos. No introduzca información confidencial ni documentos reales.",
+        textConnected:
+          "Los datos del formulario se envían por correo electrónico al equipo de ANTEBIC para responder a su solicitud. El envío se realiza a través de Resend, Inc. (proveedor de correo electrónico con sede en EE. UU.). Esta web no guarda los datos en ninguna base de datos. No introduzca información confidencial ni documentos reales.",
       },
       {
         title: "Demostración del panel",

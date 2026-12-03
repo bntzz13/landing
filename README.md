@@ -14,7 +14,7 @@ Web corporativa de ANTEBIC y panel de demostración **ANTEBIC Operations**.
 | Soluciones | `/es/soluciones` · `/en/solutions` | Seis servicios; la automatización aparece como **«En desarrollo»** |
 | Cómo funciona | `/es/como-funciona` · `/en/how-it-works` | Proceso en seis pasos |
 | Demostración | `/es/demostracion` · `/en/demo` | Presentación y acceso al panel |
-| Contacto | `/es/contacto` · `/en/contact` | Formulario validado en cliente y servidor |
+| Contacto | `/es/contacto` · `/en/contact` | Formulario validado en cliente y servidor; envío por correo con Resend si está configurado |
 | Privacidad | `/es/privacidad` · `/en/privacy` | Estado real de la versión preliminar |
 | Panel | `/es/operations` · `/en/operations` | Dashboard, Facturas (+ ficha), Documentación, Incidencias, Seguimiento, Informes, Configuración |
 
@@ -39,6 +39,21 @@ npm start                      # http://localhost:3000
 
 Comprobación de tipos: `npm run typecheck`.
 
+## Formulario de contacto (Resend)
+
+El formulario envía cada solicitud por correo a través de [Resend](https://resend.com) cuando el servidor tiene estas tres variables (ver `.env.example`):
+
+| Variable | Valor |
+|---|---|
+| `RESEND_API_KEY` | Clave de API de Resend |
+| `CONTACT_TO_EMAIL` | Buzón que recibe las solicitudes (varios separados por comas) |
+| `CONTACT_FROM_EMAIL` | Remitente en un dominio **verificado** en Resend, p. ej. `ANTEBIC <web@antebic.com>` |
+
+- Son variables **de servidor**: nunca con prefijo `NEXT_PUBLIC_`. En Vercel: *Settings → Environment Variables* y volver a desplegar.
+- El correo llega con *Responder a* = correo del visitante. La web no guarda los datos.
+- Sin las tres variables, el formulario valida pero no envía, y la web lo indica (aviso tras enviar y texto de privacidad).
+- El texto de privacidad se genera al compilar: tras añadir o quitar las variables hay que volver a desplegar.
+
 ## Dependencias
 
 Reducidas al mínimo.
@@ -52,6 +67,7 @@ Reducidas al mínimo.
 | `lucide-react` | Iconografía (un único juego coherente) |
 | `recharts` 3 | Gráficos del panel |
 | `@fontsource-variable/inter`, `@fontsource-variable/manrope` | Tipografías **autoalojadas** (sin peticiones a Google) |
+| `server-only` | Impide que el código de envío (y su clave) acabe en el navegador |
 
 **Desarrollo**
 
@@ -85,7 +101,7 @@ búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de 
 
 - **Logotipo:** reconstruido en vector a partir de las maquetas facilitadas (`src/components/brand/Logo.tsx`, `src/app/icon.svg`, `public/antebic-symbol.svg`), sin ®. Debe sustituirse por el archivo oficial si existe.
 - **Tendencias del dashboard:** se calculan con los datos ficticios (hoy frente a hace 30 días, reconstruido a partir del historial).
-- **Formulario de contacto:** valida en cliente y servidor pero **no envía ni guarda** nada (`deliverLead()` en `src/app/api/contact/route.ts` está vacío a propósito). La interfaz lo indica.
+- **Formulario de contacto:** envía por correo con Resend solo si están las variables de servidor; no guarda nada. El límite de peticiones (5 cada 10 min por IP) es en memoria y orientativo en plataformas *serverless*.
 - **Panel:** sin autenticación; los roles no restringen permisos; los datos son locales al navegador.
 - **Legal:** aviso legal y política de privacidad definitivos pendientes de redacción profesional.
 - **Campos de fecha nativos:** siguen el idioma del navegador, no el de la interfaz.

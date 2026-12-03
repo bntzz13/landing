@@ -8,6 +8,7 @@ import { HowItWorksPage } from "@/components/site/pages/HowItWorksPage";
 import { DemoPage } from "@/components/site/pages/DemoPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
 import { PrivacyPage } from "@/components/site/pages/PrivacyPage";
+import { isContactDeliveryConfigured } from "@/lib/contact-delivery";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -41,7 +42,7 @@ export default async function SitePage({ params }: Props) {
     case "contact":
       return <ContactPage locale={locale} d={d} />;
     case "privacy":
-      return <PrivacyPage d={d} />;
+      return <PrivacyPage d={d} formConnected={isContactDeliveryConfigured()} />;
     default:
       notFound();
   }

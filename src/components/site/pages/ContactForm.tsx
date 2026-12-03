@@ -6,16 +6,19 @@ import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
 import { validateContact, volumeOptions, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { buttonClass } from "@/components/ui/button";
 import type { SiteDictionary } from "@/i18n/site";
-import { siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
 const empty: ContactInput = { name: "", company: "", email: "", phone: "", volume: "", problem: "", consent: false, website: "" };
 
-export function ContactForm({ t, privacyHref }: { t: SiteDictionary["contact"]; privacyHref: string }) {
+export function ContactForm({ t, locale, privacyHref }: { t: SiteDictionary["contact"]; locale: Locale; privacyHref: string }) {
   const [values, setValues] = useState<ContactInput>(empty);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof ContactInput, boolean>>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [errorKind, setErrorKind] = useState<"generic" | "rateLimited" | "delivery">("generic");
+  // Whether the server actually forwarded the request (Resend configured).
+  const [delivered, setDelivered] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const set = <K extends keyof ContactInput>(k: K, v: ContactInput[K]) => {
@@ -41,15 +44,18 @@ export function ContactForm({ t, privacyHref }: { t: SiteDictionary["contact"]; 
     }
     setState("sending");
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(values) });
+      const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...values, locale }) });
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
         if (data?.errors) setErrors(data.errors);
+        setErrorKind(res.status === 429 ? "rateLimited" : res.status === 502 ? "delivery" : "generic");
         setState("error");
         return;
       }
+      setDelivered(data?.delivered === true);
       setState("done");
     } catch {
+      setErrorKind("delivery");
       setState("error");
     }
   }
@@ -62,7 +68,7 @@ export function ContactForm({ t, privacyHref }: { t: SiteDictionary["contact"]; 
         </span>
         <h2 className="mt-6 text-2xl font-bold text-paper">{t.success.title}</h2>
         <p className="mt-2 text-slate-300">{t.success.text}</p>
-        {siteConfig.prototype && <p className="mt-5 rounded-lg border border-amber-400/25 bg-amber-400/[0.06] p-4 text-sm leading-relaxed text-amber-200/90">{t.success.prototype}</p>}
+        {!delivered && <p className="mt-5 rounded-lg border border-amber-400/25 bg-amber-400/[0.06] p-4 text-sm leading-relaxed text-amber-200/90">{t.success.prototype}</p>}
         <button
           type="button"
           className={buttonClass({ variant: "secondary", className: "mt-8" })}
@@ -85,7 +91,7 @@ export function ContactForm({ t, privacyHref }: { t: SiteDictionary["contact"]; 
     <form ref={formRef} onSubmit={onSubmit} noValidate className="surface space-y-5 p-6 sm:p-9">
       {(state === "error" || hasErrors) && (
         <p role="alert" className="flex items-center gap-2 rounded-lg border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-sm text-rose-300">
-          <AlertCircle className="h-4 w-4 shrink-0" /> {state === "error" ? t.errors.generic : t.errors.summary}
+          <AlertCircle className="h-4 w-4 shrink-0" /> {state === "error" ? t.errors[errorKind] : t.errors.summary}
         </p>
       )}
       <div className="grid gap-5 sm:grid-cols-2">

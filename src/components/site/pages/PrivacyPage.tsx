@@ -1,7 +1,8 @@
 import { PageHero } from "../SectionHeading";
 import type { SiteDictionary } from "@/i18n/site";
 
-export function PrivacyPage({ d }: { d: SiteDictionary }) {
+/** `formConnected`: contact delivery configured on the server (decided at build/render time). */
+export function PrivacyPage({ d, formConnected }: { d: SiteDictionary; formConnected: boolean }) {
   const p = d.privacy;
   return (
     <>
@@ -11,7 +12,7 @@ export function PrivacyPage({ d }: { d: SiteDictionary }) {
           {p.sections.map((s) => (
             <article key={s.title}>
               <h2 className="text-xl font-semibold text-paper">{s.title}</h2>
-              <p className="mt-3 leading-relaxed text-slate-300">{s.text}</p>
+              <p className="mt-3 leading-relaxed text-slate-300">{formConnected && "textConnected" in s ? s.textConnected : s.text}</p>
             </article>
           ))}
         </div>
