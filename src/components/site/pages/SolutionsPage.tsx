@@ -3,6 +3,7 @@ import { serviceIcons as icons } from "../serviceIcons";
 import { PageHero } from "../SectionHeading";
 import { Reveal } from "../Reveal";
 import { CtaBand } from "../CtaBand";
+import { PilotTeaser } from "../PilotTeaser";
 import type { Locale } from "@/i18n/config";
 import { pageHref } from "@/i18n/routes";
 import type { SiteDictionary } from "@/i18n/site";
@@ -78,7 +79,8 @@ export function SolutionsPage({ locale, d }: { locale: Locale; d: SiteDictionary
         </div>
       </section>
 
-      <div className="pt-24 sm:pt-32">
+      <PilotTeaser locale={locale} t={d.pilot.teaser} />
+      <div className="pt-4">
         <CtaBand
           title={d.home.cta.title}
           text={d.home.cta.text}

@@ -8,7 +8,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-violet-500 text-white shadow-[0_0_0_1px_rgb(154_130_255/0.35),0_8px_24px_-8px_rgb(121_91_255/0.6)] hover:bg-violet-400",
+    "bg-violet-600 text-white shadow-[0_0_0_1px_rgb(154_130_255/0.35),0_8px_24px_-8px_rgb(121_91_255/0.6)] hover:bg-[#7052f8]",
   teal: "bg-teal-500 text-night-900 hover:bg-teal-400",
   white: "bg-paper text-night-900 shadow-[0_10px_30px_-10px_rgb(244_245_250/0.35)] hover:bg-white",
   violetOutline: "border border-violet-500/80 text-paper hover:border-violet-400 hover:bg-violet-500/10",

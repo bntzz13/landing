@@ -1,5 +1,5 @@
 import "server-only";
-import type { ContactInput } from "@/lib/contact";
+import { PRIVACY_VERSION, type ContactInput } from "@/lib/contact";
 
 /**
  * Contact delivery via Resend (https://resend.com) — server only.
@@ -19,6 +19,12 @@ const volumeLabel: Record<string, string> = {
   "50-200": "50 – 200",
   "200-500": "200 – 500",
   gt500: "Más de 500",
+};
+
+const interestLabel: Record<string, string> = {
+  consulta: "Consulta general",
+  piloto: "Piloto de servicio",
+  demo: "Demostración guiada del panel",
 };
 
 function config() {
@@ -45,7 +51,9 @@ export async function deliverLead(lead: Lead, meta: { locale: string }): Promise
     ["Correo", oneLine(lead.email)],
     ["Teléfono", oneLine(lead.phone) || "—"],
     ["Facturas al mes", volumeLabel[lead.volume] ?? lead.volume],
+    ["Le interesa", interestLabel[lead.interest ?? "consulta"] ?? "Consulta general"],
     ["Idioma de la web", meta.locale === "en" ? "Inglés" : "Español"],
+    ["Consentimiento", `Aceptado el ${new Date().toISOString()} (texto de privacidad v${PRIVACY_VERSION})`],
   ];
   const problem = lead.problem.trim();
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nProblema principal:\n${problem}\n\n— Enviado desde el formulario de contacto de la web de ANTEBIC.`;

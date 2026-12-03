@@ -13,6 +13,8 @@ import { opsBase, pageHref } from "@/i18n/routes";
 import { cn } from "@/lib/cn";
 import { Avatar, Modal } from "./ui";
 
+const WELCOME_KEY = "antebic-ops-welcome-v1";
+
 export function OpsShell({ children }: { children: React.ReactNode }) {
   const { t, locale, state, index, resetDemo } = useOps();
   const pathname = usePathname() ?? "";
@@ -21,6 +23,20 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
   const base = opsBase(locale);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // One-time notice that everything in the demo is fictitious.
+  const [welcome, setWelcome] = useState(false);
+  useEffect(() => {
+    try {
+      if (!window.localStorage.getItem(WELCOME_KEY)) setWelcome(true);
+    } catch {}
+  }, []);
+  const closeWelcome = () => {
+    try {
+      window.localStorage.setItem(WELCOME_KEY, "1");
+    } catch {}
+    setWelcome(false);
+  };
 
   const openIncidents = state.incidents.filter((i) => i.status !== "resolved").length;
   const overdueFollowUps = state.followUps.filter((f) => index.invoices.get(f.invoiceId)?.status === "submitted" && f.nextFollowUp <= new Date().toISOString().slice(0, 10)).length;
@@ -81,7 +97,7 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
                       <Icon className={cn("h-4 w-4", active ? "text-white" : "text-slate-500 group-hover:text-slate-300")} strokeWidth={1.8} />
                       <span className="flex-1">{item.label}</span>
                       {"count" in item && !!item.count && (
-                        <span className={cn("min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums", active ? "bg-white/20 text-white" : "bg-violet-500/80 text-white")}>{item.count}</span>
+                        <span className={cn("min-w-5 rounded-full px-1.5 py-px text-center text-[11px] font-semibold tabular-nums", active ? "bg-night-950/40 text-white" : "bg-violet-600 text-white")}>{item.count}</span>
                       )}
                     </Link>
                   </li>
@@ -175,7 +191,7 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
                 <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("relative flex flex-col items-center gap-1 py-2.5 text-[10.5px] font-medium", active ? "text-violet-300" : "text-slate-400")}>
                   <span className="relative">
                     <Icon className="h-5 w-5" strokeWidth={1.8} />
-                    {!!item.count && <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-violet-500 px-1 text-center text-[9.5px] font-semibold leading-4 text-white">{item.count}</span>}
+                    {!!item.count && <span className="absolute -right-2.5 -top-1.5 min-w-4 rounded-full bg-violet-600 px-1 text-center text-[9.5px] font-semibold leading-4 text-white">{item.count}</span>}
                   </span>
                   {item.label}
                 </Link>
@@ -191,6 +207,29 @@ export function OpsShell({ children }: { children: React.ReactNode }) {
         </ul>
       </nav>
 
+      <Modal
+        open={welcome}
+        onClose={closeWelcome}
+        title={t.app.welcomeTitle}
+        closeLabel={t.common.close}
+        size="sm"
+        footer={<button className={buttonClass({ variant: "primary" })} onClick={closeWelcome}>{t.app.welcomeAction}</button>}
+      >
+        <div className="flex gap-3">
+          <FlaskConical className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" strokeWidth={1.8} aria-hidden />
+          <div>
+            <p className="text-sm leading-relaxed text-slate-300">{t.app.welcomeText}</p>
+            <ul className="mt-4 space-y-2.5">
+              {t.app.welcomePoints.map((p) => (
+                <li key={p} className="flex gap-2.5 text-sm text-slate-200">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-amber-400" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Modal>
       <Modal
         open={confirmReset}
         onClose={() => setConfirmReset(false)}

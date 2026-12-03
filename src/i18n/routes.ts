@@ -3,12 +3,12 @@ import type { Locale } from "./config";
 /** Pages of the corporate website, with localized, clean URL slugs. */
 import { legalOwner } from "@/config/legal";
 
-export const sitePages = ["home", "solutions", "howItWorks", "demo", "contact", "privacy", "legal"] as const;
+export const sitePages = ["home", "solutions", "howItWorks", "demo", "contact", "privacy", "legal", "pilot", "cookies"] as const;
 export type SitePage = (typeof sitePages)[number];
 
 export const slugs: Record<Locale, Record<SitePage, string>> = {
-  es: { home: "", solutions: "soluciones", howItWorks: "como-funciona", demo: "demostracion", contact: "contacto", privacy: "privacidad", legal: "aviso-legal" },
-  en: { home: "", solutions: "solutions", howItWorks: "how-it-works", demo: "demo", contact: "contact", privacy: "privacy", legal: "legal-notice" },
+  es: { home: "", solutions: "soluciones", howItWorks: "como-funciona", demo: "demostracion", contact: "contacto", privacy: "privacidad", legal: "aviso-legal", pilot: "piloto", cookies: "cookies" },
+  en: { home: "", solutions: "solutions", howItWorks: "how-it-works", demo: "demo", contact: "contact", privacy: "privacy", legal: "legal-notice", pilot: "pilot", cookies: "cookies" },
 };
 
 /** Pages that are actually published (the legal notice only once real owner data exists). */

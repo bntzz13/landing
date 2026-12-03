@@ -50,9 +50,9 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
-  const { name, company, email, phone, volume, problem, consent } = body;
+  const { name, company, email, phone, volume, interest, problem, consent } = body;
   try {
-    const { delivered } = await deliverLead({ name, company, email, phone, volume, problem, consent }, { locale: body.locale === "en" ? "en" : "es" });
+    const { delivered } = await deliverLead({ name, company, email, phone, volume, interest: interest || "consulta", problem, consent }, { locale: body.locale === "en" ? "en" : "es" });
     return NextResponse.json({ ok: true, delivered }, { status: delivered ? 200 : 202 });
   } catch {
     return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });

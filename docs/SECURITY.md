@@ -11,7 +11,7 @@ Este documento distingue con claridad **lo que está implementado** de **lo que 
 | Sin acceso a portales de terceros ni integraciones simuladas | — |
 | Cabeceras: CSP estricta (`default-src 'self'`, sin orígenes externos), `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`; `X-Powered-By` desactivado | `next.config.ts` |
 | Panel excluido de buscadores (`noindex` en metadatos y cabecera `X-Robots-Tag`, `Disallow` en robots.txt) | `operations/layout.tsx`, `next.config.ts`, `robots.ts` |
-| Formulario de contacto: validación en cliente **y** servidor con las mismas reglas, límites de longitud, tamaño máximo de petición, solo `application/json`, campo trampa anti-bots | `lib/contact.ts`, `api/contact/route.ts` |
+| Formulario de contacto: validación en cliente **y** servidor con las mismas reglas (incluido el campo «Me interesa», con valores cerrados), límites de longitud, tamaño máximo de petición, solo `application/json`, campo trampa anti-bots | `lib/contact.ts`, `api/contact/route.ts` |
 | Envío del formulario con Resend **desde el servidor**: clave solo en variables de servidor, módulo marcado `server-only`, contenido HTML escapado, saltos de línea eliminados en asunto y cabeceras, tiempo máximo de 10 s, los registros solo guardan el código de estado (ni clave ni datos personales) | `lib/contact-delivery.ts` |
 | Límite orientativo de 5 envíos cada 10 min por IP (en memoria) | `api/contact/route.ts` |
 | Exportación CSV protegida frente a inyección de fórmulas (celdas que empiezan por `= + - @` se neutralizan) | `features/ops/lib/csv.ts` |
@@ -23,7 +23,7 @@ Este documento distingue con claridad **lo que está implementado** de **lo que 
 
 - **Autenticación y autorización.** Los usuarios y roles del panel son ficticios y no restringen nada.
 - **Almacenamiento en servidor y cifrado.** Los datos del panel están en `localStorage` del navegador, sin cifrar. Cualquier persona con acceso al navegador puede verlos.
-- **Almacenamiento de solicitudes.** El formulario solo las reenvía por correo (si Resend está configurado); no hay base de datos ni registro de consentimientos.
+- **Almacenamiento de solicitudes.** El formulario solo las reenvía por correo (si Resend está configurado); no hay base de datos. El único registro de consentimiento es la línea que se añade al correo (fecha y hora + versión del texto de privacidad, `PRIVACY_VERSION`).
 - **Cumplimiento RGPD/LOPDGDD.** No hay política de privacidad definitiva, registro de actividades de tratamiento, contratos de encargado ni análisis de riesgos.
 - **Límite de peticiones estricto** en `/api/contact`: el actual es en memoria y cada instancia *serverless* tiene el suyo.
 - **Registro de auditoría** inalterable, copias de seguridad, monitorización.

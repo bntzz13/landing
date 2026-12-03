@@ -32,6 +32,14 @@ const en: SiteDictionary = {
       title: "Privacy and prototype status | ANTEBIC",
       description: "Information about data handling in this preliminary version of the ANTEBIC website.",
     },
+    pilot: {
+      title: "Service pilot — Start with a limited scope | ANTEBIC",
+      description: "A scoped pilot to check whether ANTEBIC fits your company: scope in writing, human oversight and a joint review of results. What it includes and what it does not.",
+    },
+    cookies: {
+      title: "Cookie policy | ANTEBIC",
+      description: "This website does not use cookies. Information about the demo's local storage.",
+    },
     legal: {
       title: "Legal notice | ANTEBIC",
       description: "Identification details of the owner of the ANTEBIC website and terms of use.",
@@ -54,6 +62,7 @@ const en: SiteDictionary = {
     home: "Home",
     solutions: "Solutions",
     howItWorks: "How it works",
+    pilot: "Pilot",
     demo: "Demo",
     contact: "Contact",
     cta: "Request a consultation",
@@ -242,10 +251,6 @@ const en: SiteDictionary = {
         output: "Periodic report and improvement proposals",
       },
     ],
-    human: {
-      title: "Human oversight at every step",
-      text: "Technology helps us organise and detect. Decisions, corrections and communications with your clients are always reviewed by a person.",
-    },
     needs: {
       title: "What we need from your company",
       items: [
@@ -295,6 +300,8 @@ const en: SiteDictionary = {
       volume: "Approximate monthly invoices",
       volumePlaceholder: "Select a range",
       volumes: { lt50: "Fewer than 50", "50-200": "50 to 200", "200-500": "200 to 500", gt500: "More than 500" },
+      interest: "I'm interested in",
+      interests: { consulta: "A general consultation", piloto: "A service pilot", demo: "A guided demo of the panel" },
       problem: "Describe the problem",
       problemPlaceholder: "For example: rejections due to PO numbers, pending work reports, several client portals…",
       consent: "I have read the privacy information and agree to these details being used to answer my request.",
@@ -326,27 +333,155 @@ const en: SiteDictionary = {
 
   privacy: {
     eyebrow: "Privacy",
-    title: "Privacy and status of this version",
-    updated: "Preliminary version of the website",
+    title: "Privacy",
+    updated: "Preliminary version · pending professional review",
     sections: [
       {
-        title: "Website status",
-        text: "This website is a preliminary version of ANTEBIC. Some legal elements, such as the full legal notice and the final privacy policy, are pending drafting and professional review before the official launch.",
+        title: "Status of this text",
+        text: "ANTEBIC is in its launch phase. This text accurately describes how the website works today, but the final privacy policy is pending professional review and will be published before commercial activity begins.",
       },
       {
-        title: "Contact form",
-        text: "In this version, the form validates the details entered but does not send them to any mailbox or store them in any database. Do not enter confidential information or real documents.",
+        title: "Data controller",
+        text: "The controller's full identification details (name or company name, tax ID and address) will be published in the legal notice before commercial activity begins. In the meantime, you can contact ANTEBIC through the contact form.",
+      },
+      {
+        title: "What data we process",
+        text: "Only what you enter in the contact form: name, company, email, phone (optional), approximate invoice volume, reason for contact and the description of your case. We do not ask for special categories of data. The date and time of submission and the version of this text you accepted are recorded with the request. Please do not include confidential information or real documents.",
+      },
+      {
+        title: "Purpose and legal basis",
+        text: "To reply to your request and, if you ask, prepare a proposal. The legal basis is your consent when you submit the form and, at your request, pre-contractual measures (article 6.1.a and 6.1.b GDPR). You can withdraw your consent at any time.",
+      },
+      {
+        title: "Who processes the data",
+        text: "In this version the form validates the details but does not send them to any mailbox or store them in any database.",
         textConnected:
-          "Form data is emailed to the ANTEBIC team so we can reply to your request. Sending is handled by Resend, Inc. (an email provider based in the USA). This website does not store the data in any database. Please do not enter confidential information or real documents.",
+          "Form data is emailed to the ANTEBIC team. Sending is handled by Resend (Plus Five Five, Inc.), an email provider based in the USA; according to its documentation, transfers rely on the European Commission's standard contractual clauses and the EU-U.S. Data Privacy Framework. The website is hosted on Vercel. This website does not store the data in any database or share it with third parties for other purposes.",
+      },
+      {
+        title: "How long data is kept",
+        text: "According to its documentation, Resend keeps sending logs for 30 days. The email received is kept for as long as needed to handle your request; the exact period will be set in the final policy.",
+      },
+      {
+        title: "Your rights",
+        text: "You can request access, rectification, erasure, objection, restriction of processing and portability of your data, and withdraw your consent, by writing through the contact form. If you believe your rights have not been respected, you can lodge a complaint with the Spanish Data Protection Agency (aepd.es).",
       },
       {
         title: "Panel demo",
-        text: "The ANTEBIC Operations demo runs on fictitious data. Any changes you make are stored only in your browser’s local storage and can be deleted from the demo itself.",
+        text: "The ANTEBIC Operations demo works only with fictitious data. Your changes are stored in your browser's local storage and you can delete them from the demo itself. Do not enter real data.",
       },
       {
-        title: "Cookies and third parties",
-        text: "This website does not use analytics or advertising cookies and does not load third-party scripts or fonts. Fonts are served from this website.",
+        title: "Cookies",
+        text: "This website does not use cookies. Details are in the cookie policy.",
       },
+    ],
+  },
+
+
+  supervision: {
+    eyebrow: "Human oversight",
+    title: "What the system does and what a person does.",
+    intro: "ANTEBIC combines an operations panel with a team that runs it. Technology organises, alerts and records. Decisions are always made by a person.",
+    systemTitle: "The system",
+    system: [
+      "Organises each invoice with its file and status",
+      "Checks which documents are missing under each client's rules",
+      "Flags upcoming follow-ups and deadlines",
+      "Records every change in the history",
+    ],
+    personTitle: "A person on the ANTEBIC team",
+    person: [
+      "Reviews the documentation and decides whether it is complete",
+      "Prepares corrections and validates them with your team",
+      "Decides on and writes any communication with your clients",
+      "Resolves issues and closes each case",
+    ],
+    rulesTitle: "Rules we never skip",
+    rules: [
+      "Nothing is sent to your clients without a person reviewing it.",
+      "No invoice or document is submitted to a portal without your express authorisation.",
+      "Every action is recorded with a date and an owner.",
+      "Automations, when they exist, suggest; they do not decide.",
+    ],
+  },
+
+  pilot: {
+    eyebrow: "Service pilot",
+    title: "A scoped pilot to check whether ANTEBIC fits your company.",
+    intro: "Before any larger commitment, we propose working for a limited period on a specific part of your invoicing. That way both sides can assess the service using your own case.",
+    cta: "Request a pilot",
+    ctaSecondary: "See the demo",
+    forWhoTitle: "Who it makes sense for",
+    forWho: [
+      "Industrial maintenance, electrical installation, industrial refrigeration or technical service companies",
+      "That invoice large companies through portals or approval processes",
+      "Whose invoices are delayed or rejected because of documentation or references",
+      "With someone in administration who can dedicate time to the pilot",
+    ],
+    phasesTitle: "How the pilot works",
+    phases: [
+      { title: "Initial conversation", text: "You tell us about your situation and we assess together whether a pilot makes sense for your company." },
+      { title: "Scope in writing", text: "We agree which clients, invoice volume, duration, indicators and terms. Everything is put in writing before we start." },
+      { title: "Set-up", text: "Once the data processing agreement is signed, we configure your clients' document rules and prepare the panel with your information." },
+      { title: "Supervised operation", text: "We manage the invoices in scope: we review documentation, log issues, prepare corrections and follow acceptance." },
+      { title: "Joint review", text: "We go through the agreed indicators with you and decide together whether to continue, adjust the scope or stop." },
+    ],
+    phasesNote: "The pilot's duration, volume and pricing are set out in a written proposal tailored to each company.",
+    includesTitle: "What it includes",
+    includes: [
+      "Analysis of the current invoicing workflow with the clients in scope",
+      "Document rules defined per client",
+      "Review of each invoice's documentation before submission",
+      "Issue logging and follow-up with an owner and next action",
+      "Follow-up of acceptance for submitted invoices",
+      "Regular reviews with your team and a final report",
+    ],
+    excludesTitle: "What it does not include",
+    excludes: [
+      "Financing, advances or guaranteed payment of invoices",
+      "Accounting, tax advice or tax filings",
+      "Legal claims or debt collection",
+      "Automatic submissions to portals or to your clients without review",
+      "Access to portals or systems without your express written authorisation",
+      "Promised results: indicators are measured during the pilot",
+    ],
+    measureTitle: "What we measure",
+    measureText: "Indicators are agreed at the start. Some common ones:",
+    measure: [
+      "Invoices with incomplete documentation",
+      "Issues by type and time to resolution",
+      "Time each invoice spends in each status",
+      "Accepted, rejected and pending invoices",
+    ],
+    measureNote: "We don't start from promised figures: we measure your situation at the start and how it evolves during the pilot.",
+    faqTitle: "Frequently asked questions",
+    faq: [
+      { q: "Does the pilot have a cost?", a: "Pricing is set out in the written proposal, before we start. Asking for information involves no commitment." },
+      { q: "What happens to our data?", a: "Before any real documentation is processed, a data processing agreement is signed that sets out which data is used, the security measures and for how long. The public demo never uses real data." },
+      { q: "Do you need access to our portals?", a: "Only if you expressly authorise it in writing, and under the conditions agreed. Nothing is submitted without your approval." },
+      { q: "Does it replace our administration team?", a: "No. We work with your team: we take care of order and follow-up, and decisions are made with you." },
+      { q: "What happens at the end?", a: "We review the measured indicators together. If you decide not to continue, we hand over your case information and the data is deleted as agreed." },
+    ],
+    teaser: {
+      eyebrow: "Service pilot",
+      title: "Start with a scoped pilot.",
+      text: "We work for a limited period on a specific part of your invoicing. Scope, indicators and terms are agreed in writing before we start.",
+      bullets: ["Scope limited to the clients you choose", "Human oversight at every step", "Joint review of results at the end"],
+      primary: "Request a pilot",
+      secondary: "How the pilot works",
+    },
+  },
+
+  cookies: {
+    eyebrow: "Legal",
+    title: "Cookie policy",
+    updated: "Preliminary version · pending professional review",
+    sections: [
+      { title: "Cookies on this website", text: "This website does not use its own or third-party cookies: there is no analytics, advertising or embedded social media. That is why no cookie banner is shown." },
+      { title: "Local storage for the demo", text: "The ANTEBIC Operations demo stores its fictitious data and your changes in your browser's local storage (localStorage), only so the demo works while you use it. That data is not sent to any server. You can delete it with “Reset demo data” or from your browser settings." },
+      { title: "Language", text: "The language is chosen from your browser settings and the page address (/es or /en). It is not stored in any cookie." },
+      { title: "Hosting", text: "The website is hosted on Vercel. Like any web server, it may log technical request data (such as the IP address) for security and operation, without placing cookies in your browser." },
+      { title: "Changes", text: "If non-essential cookies, such as analytics, are added in the future, your prior consent will be requested and this page will be updated." },
     ],
   },
 
@@ -373,6 +508,7 @@ const en: SiteDictionary = {
     legal: "Legal",
     privacy: "Privacy",
     legalNotice: "Legal notice",
+    cookies: "Cookies",
     rights: "All rights reserved.",
     prototype: "Preview version. The demo uses fictitious data.",
   },

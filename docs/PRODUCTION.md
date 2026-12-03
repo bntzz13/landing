@@ -15,18 +15,18 @@ Lista de trabajo para pasar del prototipo a un servicio que maneje datos reales 
 ## 2. Legal y protección de datos (RGPD / LOPDGDD / LSSI)
 
 - [ ] **P0** Aviso legal: la página ya existe (`/es/aviso-legal`, `/en/legal-notice`) pero está oculta. Rellenar `src/config/legal.ts` con los datos **reales** del titular (tras el alta como autónomo o la constitución de la empresa); al hacerlo aparece sola en el pie y en el sitemap.
-- [ ] **P0** Política de privacidad definitiva (responsable, finalidades, bases jurídicas, plazos, derechos, encargados).
+- [ ] **P0** Política de privacidad definitiva (responsable, finalidades, bases jurídicas, plazos, derechos, encargados). Borrador completo en `docs/legal/PRIVACIDAD.md`; preguntas para el abogado en `docs/legal/REVISION_LEGAL.md`.
 - [ ] **P0** Registro de actividades de tratamiento y análisis de riesgos; valorar EIPD si se tratan grandes volúmenes de datos de terceros.
 - [ ] **P0** Contrato de encargado de tratamiento (art. 28 RGPD) con cada cliente: ANTEBIC tratará datos de sus facturas y contactos.
 - [ ] **P0** Contratos con subencargados (hosting, correo, almacenamiento), preferiblemente con datos en la UE.
-- [ ] **P1** Política de cookies si se añade analítica (hoy no hay cookies).
+- [x] Política de cookies publicada (`/es/cookies`): hoy no hay cookies. Revisarla si se añade analítica (requerirá banner con aceptar/rechazar).
 - [ ] **P1** Política de conservación y borrado de documentos.
 
 ## 3. Formulario de contacto
 
 - [x] Envío por correo con Resend desde el servidor (`lib/contact-delivery.ts`).
 - [ ] **P0** Verificar el dominio en Resend (SPF/DKIM) y configurar `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` en el hosting.
-- [ ] **P0** Aceptar el acuerdo de tratamiento de datos (DPA) de Resend y reflejar en la política de privacidad la transferencia internacional (Resend tiene sede en EE. UU.).
+- [ ] **P0** Aceptar el acuerdo de tratamiento de datos (DPA) de Resend. La transferencia internacional ya se explica en la privacidad preliminar; detalle y fuentes en `docs/RESEND.md`.
 - [ ] **P0** Poner `siteConfig.prototype = false` cuando el resto de avisos ya no apliquen.
 - [ ] **P1** Límite de peticiones compartido (Redis/KV) y protección anti-bots adicional respetuosa con la privacidad (el actual es en memoria).
 - [ ] **P1** Correo de acuse de recibo y registro del consentimiento (fecha, versión del texto).

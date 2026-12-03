@@ -45,7 +45,7 @@ export function Settings() {
             );
           })}
         </nav>
-        <div className="min-w-0">
+        <div className="min-w-0" id={tab}>
           {tab === "company" && <CompanyTab />}
           {tab === "rules" && <RulesTab />}
           {tab === "statuses" && <StatusesTab />}

@@ -9,7 +9,8 @@ import { daysFromToday, fmt, lastMonths, monthKey, monthLabel, money, num, relDa
 import { opsBase } from "@/i18n/routes";
 import { cn } from "@/lib/cn";
 import { Card, PageHeader } from "../ui";
-import { DataTable, Donut, Legend, TrendArea, series } from "../charts";
+import { DataTable, Donut, Legend, series } from "../charts";
+import { TrendArea } from "../lazyCharts";
 import { describeEvent, eventDot } from "../history";
 
 const kpiTone = {

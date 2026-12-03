@@ -9,6 +9,8 @@ import { DemoPage } from "@/components/site/pages/DemoPage";
 import { ContactPage } from "@/components/site/pages/ContactPage";
 import { PrivacyPage } from "@/components/site/pages/PrivacyPage";
 import { LegalPage } from "@/components/site/pages/LegalPage";
+import { PilotPage } from "@/components/site/pages/PilotPage";
+import { CookiesPage } from "@/components/site/pages/CookiesPage";
 import { legalOwner } from "@/config/legal";
 import { isContactDeliveryConfigured } from "@/lib/contact-delivery";
 
@@ -44,7 +46,11 @@ export default async function SitePage({ params }: Props) {
     case "contact":
       return <ContactPage locale={locale} d={d} />;
     case "privacy":
-      return <PrivacyPage d={d} formConnected={isContactDeliveryConfigured()} />;
+      return <PrivacyPage d={d} formConnected={isContactDeliveryConfigured()} cookiesHref={pageHref(locale, "cookies")} />;
+    case "pilot":
+      return <PilotPage locale={locale} d={d} />;
+    case "cookies":
+      return <CookiesPage d={d} />;
     case "legal":
       return legalOwner ? <LegalPage d={d} owner={legalOwner} privacyHref={pageHref(locale, "privacy")} /> : notFound();
     default:

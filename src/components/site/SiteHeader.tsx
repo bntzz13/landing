@@ -13,7 +13,7 @@ import { opsBase, pageHref, type SitePage } from "@/i18n/routes";
 import type { SiteDictionary } from "@/i18n/site";
 import { cn } from "@/lib/cn";
 
-const navPages: SitePage[] = ["home", "solutions", "howItWorks", "demo", "contact"];
+const navPages: SitePage[] = ["home", "solutions", "howItWorks", "pilot", "demo", "contact"];
 
 export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteDictionary["nav"]; common: SiteDictionary["common"] }) {
   const pathname = usePathname();
@@ -49,14 +49,14 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
           <AntebicLogo showDescriptor />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={locale === "en" ? "Main" : "Principal"} className="hidden items-center gap-1 xl:flex">
           {navPages.map((p) => (
             <Link
               key={p}
               href={pageHref(locale, p)}
               aria-current={isActive(p) ? "page" : undefined}
               className={cn(
-                "relative rounded-md px-3 py-2 text-[14px] transition-colors",
+                "relative whitespace-nowrap rounded-md px-3 py-2 text-[14px] transition-colors",
                 isActive(p) ? "text-paper" : "text-slate-300 hover:text-paper",
               )}
             >
@@ -66,7 +66,7 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <LanguageMenu locale={locale} label={common.language} />
           <Link href={pageHref(locale, "contact")} className={buttonClass({ size: "sm", className: "h-9 px-4" })}>
             {nav.cta}
@@ -75,7 +75,7 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
 
         <button
           type="button"
-          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-paper lg:hidden"
+          className="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-paper xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? common.close : common.menu}
@@ -86,8 +86,8 @@ export function SiteHeader({ locale, nav, common }: { locale: Locale; nav: SiteD
       </div>
 
       {open && (
-        <div id="mobile-nav" className="animate-fade h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/[0.07] bg-night-900 lg:hidden">
-          <nav aria-label="Principal" className="container-site flex flex-col py-6">
+        <div id="mobile-nav" className="animate-fade h-[calc(100dvh-72px)] overflow-y-auto border-t border-white/[0.07] bg-night-900 xl:hidden">
+          <nav aria-label={locale === "en" ? "Main" : "Principal"} className="container-site flex flex-col py-6">
             {navPages.map((p) => (
               <Link
                 key={p}

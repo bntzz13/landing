@@ -10,7 +10,7 @@ export default async function SiteLayout({ children, params }: { children: React
   const dict = getSiteDictionary(locale as Locale);
   return (
     <>
-      <a href="#main" className="sr-only z-[60] rounded-md bg-violet-500 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-[60] rounded-md bg-violet-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         {dict.common.skipToContent}
       </a>
       <SiteHeader locale={locale} nav={dict.nav} common={dict.common} />

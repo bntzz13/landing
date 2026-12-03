@@ -1,7 +1,8 @@
-import { UserCheck, ClipboardCheck } from "lucide-react";
+import { ClipboardCheck } from "lucide-react";
 import { PageHero } from "../SectionHeading";
 import { Reveal } from "../Reveal";
-import { CtaBand } from "../CtaBand";
+import { Supervision } from "../Supervision";
+import { PilotTeaser } from "../PilotTeaser";
 import { StepCards } from "../StepCards";
 import type { Locale } from "@/i18n/config";
 import { pageHref } from "@/i18n/routes";
@@ -41,17 +42,13 @@ export function HowItWorksPage({ locale, d }: { locale: Locale; d: SiteDictionar
           </ol>
         </div>
       </section>
-      <section className="border-y border-white/[0.06] bg-night-950/60 py-20 sm:py-24">
-        <div className="container-site grid gap-6 lg:grid-cols-2">
+      <Supervision t={d.supervision} className="border-y border-white/[0.06] bg-night-950/60" />
+      <section className="pt-20 sm:pt-24">
+        <div className="container-site">
           <Reveal className="surface p-8 sm:p-10">
-            <UserCheck className="h-6 w-6 text-violet-300" strokeWidth={1.6} />
-            <h2 className="mt-5 text-2xl font-bold text-paper">{h.human.title}</h2>
-            <p className="mt-3 leading-relaxed text-slate-400">{h.human.text}</p>
-          </Reveal>
-          <Reveal className="surface p-8 sm:p-10" delay={100}>
             <ClipboardCheck className="h-6 w-6 text-teal-400" strokeWidth={1.6} />
             <h2 className="mt-5 text-2xl font-bold text-paper">{h.needs.title}</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
               {h.needs.items.map((n) => (
                 <li key={n} className="flex gap-3 text-slate-300">
                   <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-teal-400" aria-hidden />
@@ -62,14 +59,7 @@ export function HowItWorksPage({ locale, d }: { locale: Locale; d: SiteDictionar
           </Reveal>
         </div>
       </section>
-      <div className="pt-24 sm:pt-32">
-        <CtaBand
-          title={d.home.cta.title}
-          text={d.home.cta.text}
-          primary={{ label: d.home.cta.primary, href: pageHref(locale, "contact") }}
-          secondary={{ label: d.home.cta.secondary, href: pageHref(locale, "demo") }}
-        />
-      </div>
+      <PilotTeaser locale={locale} t={d.pilot.teaser} />
     </>
   );
 }

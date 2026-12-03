@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
-import { validateContact, volumeOptions, type ContactErrors, type ContactInput } from "@/lib/contact";
+import { validateContact, volumeOptions, interestOptions, type ContactErrors, type ContactInput } from "@/lib/contact";
 import { buttonClass } from "@/components/ui/button";
 import type { SiteDictionary } from "@/i18n/site";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 
-const empty: ContactInput = { name: "", company: "", email: "", phone: "", volume: "", problem: "", consent: false, website: "" };
+const empty: ContactInput = { name: "", company: "", email: "", phone: "", volume: "", interest: "consulta", problem: "", consent: false, website: "" };
 
 export function ContactForm({ t, locale, privacyHref }: { t: SiteDictionary["contact"]; locale: Locale; privacyHref: string }) {
   const [values, setValues] = useState<ContactInput>(empty);
@@ -20,6 +20,12 @@ export function ContactForm({ t, locale, privacyHref }: { t: SiteDictionary["con
   // Whether the server actually forwarded the request (Resend configured).
   const [delivered, setDelivered] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Preselect the interest from links such as /contacto?interes=piloto.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("interes");
+    if (q && (interestOptions as readonly string[]).includes(q)) setValues((v) => ({ ...v, interest: q }));
+  }, []);
 
   const set = <K extends keyof ContactInput>(k: K, v: ContactInput[K]) => {
     const next = { ...values, [k]: v };
@@ -108,6 +114,13 @@ export function ContactForm({ t, locale, privacyHref }: { t: SiteDictionary["con
           <input id="phone" name="phone" type="tel" autoComplete="tel" className="field" value={values.phone} onChange={(e) => set("phone", e.target.value)} onBlur={() => blur("phone")} aria-invalid={!!err("phone")} aria-describedby={err("phone") ? "phone-error" : undefined} maxLength={20} />
         </Field>
       </div>
+      <Field id="interest" label={t.form.interest}>
+        <select id="interest" name="interest" className="field appearance-none bg-[length:16px] bg-[right_12px_center] bg-no-repeat pr-10" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e97b5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }} value={values.interest} onChange={(e) => set("interest", e.target.value)}>
+          {interestOptions.map((v) => (
+            <option key={v} value={v} className="text-paper">{t.form.interests[v]}</option>
+          ))}
+        </select>
+      </Field>
       <Field id="volume" label={t.form.volume} error={err("volume")}>
         <select id="volume" name="volume" className={cn("field appearance-none bg-[length:16px] bg-[right_12px_center] bg-no-repeat pr-10", !values.volume && "text-slate-500")} style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e97b5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }} value={values.volume} onChange={(e) => set("volume", e.target.value)} onBlur={() => blur("volume")} aria-invalid={!!err("volume")} aria-describedby={err("volume") ? "volume-error" : undefined} required>
           <option value="" disabled>{t.form.volumePlaceholder}</option>

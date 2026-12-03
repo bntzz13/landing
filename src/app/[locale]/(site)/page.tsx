@@ -10,6 +10,8 @@ import { LaptopFrame } from "@/components/site/LaptopFrame";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { CtaBand } from "@/components/site/CtaBand";
+import { Supervision } from "@/components/site/Supervision";
+import { PilotTeaser } from "@/components/site/PilotTeaser";
 import { buttonClass } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { opsBase, pageHref } from "@/i18n/routes";
@@ -151,6 +153,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {/* HUMAN OVERSIGHT */}
+      <Supervision t={d.supervision} />
+
       {/* 3. BENEFITS */}
       <section className="py-24 sm:py-32">
         <div className="container-site">
@@ -201,6 +206,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Reveal>
         </div>
       </section>
+
+      {/* PILOT */}
+      <PilotTeaser locale={locale} t={d.pilot.teaser} />
 
       {/* 5. METHOD */}
       <section className="py-24 sm:py-32">

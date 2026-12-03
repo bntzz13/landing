@@ -28,12 +28,14 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: SiteDiction
           <div className={col}>
             <p className="eyebrow !text-slate-500">{footer.product}</p>
             <Link className={link} href={pageHref(locale, "solutions")}>{nav.solutions}</Link>
+            <Link className={link} href={pageHref(locale, "pilot")}>{nav.pilot}</Link>
             <Link className={link} href={pageHref(locale, "demo")}>{nav.demo}</Link>
             <Link className={link} href={opsBase(locale)}>ANTEBIC Operations</Link>
           </div>
           <div className={col}>
             <p className="eyebrow !text-slate-500">{footer.legal}</p>
             <Link className={link} href={pageHref(locale, "privacy")}>{footer.privacy}</Link>
+            <Link className={link} href={pageHref(locale, "cookies")}>{footer.cookies}</Link>
             {legalOwner && <Link className={link} href={pageHref(locale, "legal")}>{footer.legalNotice}</Link>}
           </div>
         </div>

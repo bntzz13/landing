@@ -12,12 +12,14 @@ Web publicada: **https://antebic.vercel.app**
 
 | Área | Ruta | Descripción |
 |---|---|---|
-| Web — Inicio | `/es` · `/en` | Hero, problemas, cómo funciona, beneficios, vista del panel, método, llamada a la acción |
+| Web — Inicio | `/es` · `/en` | Hero, problemas, cómo funciona, supervisión humana, beneficios, vista del panel, piloto, método, llamada a la acción |
 | Soluciones | `/es/soluciones` · `/en/solutions` | Seis servicios; la automatización aparece como **«En desarrollo»** |
-| Cómo funciona | `/es/como-funciona` · `/en/how-it-works` | Proceso en seis pasos |
+| Cómo funciona | `/es/como-funciona` · `/en/how-it-works` | Proceso en seis pasos y qué hace el sistema frente a qué hace una persona |
+| Piloto | `/es/piloto` · `/en/pilot` | Para quién es, fases, qué incluye y qué no, qué se mide, preguntas frecuentes. Duración y precio se fijan en una propuesta escrita |
 | Demostración | `/es/demostracion` · `/en/demo` | Presentación y acceso al panel |
 | Contacto | `/es/contacto` · `/en/contact` | Formulario validado en cliente y servidor; envío por correo con Resend si está configurado |
-| Privacidad | `/es/privacidad` · `/en/privacy` | Estado real de la versión preliminar |
+| Privacidad | `/es/privacidad` · `/en/privacy` | Versión preliminar fiel al funcionamiento actual, pendiente de revisión profesional |
+| Cookies | `/es/cookies` · `/en/cookies` | La web no usa cookies; explica el almacenamiento local de la demo |
 | Panel | `/es/operations` · `/en/operations` | Dashboard, Facturas (+ ficha), Documentación, Incidencias, Seguimiento, Informes, Configuración |
 
 `/` redirige a `/es` o `/en` según el idioma del navegador (español por defecto).
@@ -90,7 +92,7 @@ No se usan librerías de i18n, formularios ni estado: se resuelven con pocas lí
 ## Funcionalidad verificada
 
 Probada con un script de navegador automatizado sobre la compilación de producción:
-búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de estado y exportación de la selección, menú «⋯» por fila, paginación numerada, avisos, enlaces del donut, barra inferior en móvil, selector de idioma, ordenación, exportación CSV, alta de factura con validación, cambio de estado con nota e historial, registro y resolución de incidencias, validación y clasificación de documentos, registro de contactos, marcar aceptada, alta de usuarios, persistencia tras recargar, restablecimiento, formulario de contacto (validación, foco, confirmación) y ausencia de textos en otro idioma en cada pantalla ES/EN.
+búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de estado y exportación de la selección, menú «⋯» por fila, paginación numerada, avisos, enlaces del donut, barra inferior en móvil, selector de idioma, ordenación, exportación CSV, alta de factura con validación, cambio de estado con nota e historial, registro y resolución de incidencias, validación y clasificación de documentos, registro de contactos, marcar aceptada, alta de usuarios, persistencia tras recargar, restablecimiento, aviso de bienvenida de la demo (una sola vez), gráficos con carga diferida, formulario de contacto (validación, foco, confirmación, interés preseleccionado desde el piloto) y ausencia de textos en otro idioma en cada pantalla ES/EN.
 
 ## Documentación
 
@@ -98,6 +100,9 @@ búsqueda, filtros sincronizados con la URL, selección múltiple con cambio de 
 - [`docs/BRAND.md`](docs/BRAND.md) — dirección visual, tokens, logotipo y criterios.
 - [`docs/SECURITY.md`](docs/SECURITY.md) — qué está implementado hoy y qué no.
 - [`docs/PRODUCTION.md`](docs/PRODUCTION.md) — requisitos pendientes para producción.
+- [`docs/RESEND.md`](docs/RESEND.md) — envío del formulario, DPA, transferencias y conservación.
+- [`docs/legal/`](docs/legal) — borradores de aviso legal, privacidad y cookies para revisión profesional, y preguntas para el abogado.
+- [`docs/PENDIENTES.md`](docs/PENDIENTES.md) — tareas que dependen de información que todavía no tenemos.
 
 ## Limitaciones conocidas
 

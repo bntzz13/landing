@@ -10,7 +10,8 @@ import { csvName, downloadCsv, toCsv } from "@/features/ops/lib/csv";
 import { daysBetween, fmt, lastMonths, monthKey, monthLabel, num } from "@/features/ops/lib/format";
 import { cn } from "@/lib/cn";
 import { Card, PageHeader } from "../ui";
-import { Bars, DataTable, Legend, TrendLine, series } from "../charts";
+import { DataTable, Legend, series } from "../charts";
+import { Bars, TrendLine } from "../lazyCharts";
 
 const ranges = [3, 6, 12] as const;
 

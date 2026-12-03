@@ -35,6 +35,14 @@ const es = {
       title: "Privacidad y estado del prototipo | ANTEBIC",
       description: "Información sobre el tratamiento de datos en esta versión preliminar del sitio web de ANTEBIC.",
     },
+    pilot: {
+      title: "Piloto de servicio — Empiece con un alcance acotado | ANTEBIC",
+      description: "Un piloto acotado para comprobar si ANTEBIC encaja con su empresa: alcance por escrito, supervisión humana y revisión conjunta de resultados. Qué incluye y qué no incluye.",
+    },
+    cookies: {
+      title: "Política de cookies | ANTEBIC",
+      description: "Esta web no utiliza cookies. Información sobre el almacenamiento local de la demostración.",
+    },
     legal: {
       title: "Aviso legal | ANTEBIC",
       description: "Datos identificativos del titular del sitio web de ANTEBIC y condiciones de uso.",
@@ -57,6 +65,7 @@ const es = {
     home: "Inicio",
     solutions: "Soluciones",
     howItWorks: "Cómo funciona",
+    pilot: "Piloto",
     demo: "Demostración",
     contact: "Contacto",
     cta: "Solicitar una consulta",
@@ -248,10 +257,6 @@ const es = {
         output: "Informe periódico y propuestas de mejora",
       },
     ],
-    human: {
-      title: "Supervisión humana en cada paso",
-      text: "La tecnología nos ayuda a ordenar y detectar. Las decisiones, las correcciones y las comunicaciones con sus clientes se revisan siempre por una persona.",
-    },
     needs: {
       title: "Qué necesitamos de su empresa",
       items: [
@@ -305,6 +310,8 @@ const es = {
       volume: "Facturas mensuales aproximadas",
       volumePlaceholder: "Seleccione un rango",
       volumes: { lt50: "Menos de 50", "50-200": "Entre 50 y 200", "200-500": "Entre 200 y 500", gt500: "Más de 500" },
+      interest: "Me interesa",
+      interests: { consulta: "Una consulta general", piloto: "Un piloto de servicio", demo: "Una demostración guiada del panel" },
       problem: "Describa el problema",
       problemPlaceholder: "Por ejemplo: rechazos por número de pedido, partes pendientes, portales de varios clientes…",
       consent: "He leído la información sobre privacidad y acepto que se utilicen estos datos para responder a mi solicitud.",
@@ -336,27 +343,155 @@ const es = {
 
   privacy: {
     eyebrow: "Privacidad",
-    title: "Privacidad y estado de esta versión",
-    updated: "Versión preliminar del sitio web",
+    title: "Privacidad",
+    updated: "Versión preliminar · pendiente de revisión profesional",
     sections: [
       {
-        title: "Estado del sitio",
-        text: "Este sitio web es una versión preliminar de ANTEBIC. Algunos elementos legales, como el aviso legal completo y la política de privacidad definitiva, están pendientes de redacción y revisión profesional antes de la publicación oficial.",
+        title: "Estado de este texto",
+        text: "ANTEBIC está en fase de lanzamiento. Este texto describe con exactitud cómo funciona hoy la web, pero la política de privacidad definitiva está pendiente de revisión profesional y se publicará antes del inicio de la actividad comercial.",
       },
       {
-        title: "Formulario de contacto",
-        text: "En esta versión, el formulario valida los datos introducidos, pero no los envía a ningún buzón ni los guarda en ninguna base de datos. No introduzca información confidencial ni documentos reales.",
+        title: "Responsable del tratamiento",
+        text: "Los datos identificativos completos del responsable (nombre o razón social, NIF y domicilio) se publicarán en el aviso legal antes del inicio de la actividad comercial. Mientras tanto, puede dirigirse a ANTEBIC a través del formulario de contacto.",
+      },
+      {
+        title: "Qué datos tratamos",
+        text: "Solo los que usted escribe en el formulario de contacto: nombre, empresa, correo electrónico, teléfono (opcional), volumen aproximado de facturas, motivo de contacto y la descripción de su caso. No pedimos datos de categorías especiales. Junto con la solicitud se registran la fecha y hora de envío y la versión de este texto que usted aceptó. Le rogamos que no incluya información confidencial ni documentos reales.",
+      },
+      {
+        title: "Para qué y con qué base jurídica",
+        text: "Para responder a su solicitud y, si usted lo pide, preparar una propuesta. La base jurídica es su consentimiento al enviar el formulario y la aplicación, a petición suya, de medidas precontractuales (artículo 6.1.a y 6.1.b del RGPD). Puede retirar su consentimiento en cualquier momento.",
+      },
+      {
+        title: "Quién trata los datos",
+        text: "En esta versión el formulario valida los datos, pero no los envía a ningún buzón ni los guarda en ninguna base de datos.",
         textConnected:
-          "Los datos del formulario se envían por correo electrónico al equipo de ANTEBIC para responder a su solicitud. El envío se realiza a través de Resend, Inc. (proveedor de correo electrónico con sede en EE. UU.). Esta web no guarda los datos en ninguna base de datos. No introduzca información confidencial ni documentos reales.",
+          "Los datos del formulario se envían por correo electrónico al equipo de ANTEBIC. El envío lo realiza Resend (Plus Five Five, Inc.), proveedor de correo con sede en EE. UU.; según su documentación, las transferencias se amparan en las cláusulas contractuales tipo de la Comisión Europea y en el Marco de Privacidad de Datos UE-EE. UU. La web se aloja en Vercel. Esta web no guarda los datos en ninguna base de datos ni los cede a terceros con otros fines.",
+      },
+      {
+        title: "Cuánto tiempo se conservan",
+        text: "Según su documentación, Resend conserva los registros de envío durante 30 días. El correo recibido se conserva el tiempo necesario para atender su solicitud; el plazo concreto se fijará en la política definitiva.",
+      },
+      {
+        title: "Sus derechos",
+        text: "Puede solicitar el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de sus datos, así como retirar su consentimiento, escribiendo a través del formulario de contacto. Si considera que sus derechos no se han respetado, puede presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es).",
       },
       {
         title: "Demostración del panel",
-        text: "La demostración de ANTEBIC Operations funciona con datos ficticios. Los cambios que realice se guardan únicamente en el almacenamiento local de su navegador y puede eliminarlos desde la propia demo.",
+        text: "La demostración de ANTEBIC Operations funciona solo con datos ficticios. Los cambios que realice se guardan en el almacenamiento local de su navegador y puede eliminarlos desde la propia demo. No introduzca datos reales.",
       },
       {
-        title: "Cookies y terceros",
-        text: "Este sitio no utiliza cookies de analítica ni publicidad y no carga scripts ni fuentes de terceros. Las fuentes tipográficas se sirven desde el propio sitio.",
+        title: "Cookies",
+        text: "Esta web no utiliza cookies. Encontrará el detalle en la política de cookies.",
       },
+    ],
+  },
+
+
+  supervision: {
+    eyebrow: "Supervisión humana",
+    title: "Qué hace el sistema y qué hace una persona.",
+    intro: "ANTEBIC combina un panel de operaciones con un equipo que lo gestiona. La tecnología ordena, avisa y registra. Las decisiones las toma siempre una persona.",
+    systemTitle: "El sistema",
+    system: [
+      "Organiza cada factura con su expediente y su estado",
+      "Comprueba qué documentos faltan según las reglas de cada cliente",
+      "Avisa de seguimientos y plazos próximos",
+      "Registra cada cambio en el historial",
+    ],
+    personTitle: "Una persona del equipo ANTEBIC",
+    person: [
+      "Revisa la documentación y decide si está completa",
+      "Prepara las correcciones y las valida con su equipo",
+      "Decide y redacta cualquier comunicación con sus clientes",
+      "Resuelve las incidencias y cierra cada caso",
+    ],
+    rulesTitle: "Reglas que no se saltan",
+    rules: [
+      "Nada se envía a sus clientes sin la revisión de una persona.",
+      "No se presenta ninguna factura ni documento en un portal sin su autorización expresa.",
+      "Cada acción queda registrada con fecha y responsable.",
+      "Las automatizaciones, cuando existan, proponen; no deciden.",
+    ],
+  },
+
+  pilot: {
+    eyebrow: "Piloto de servicio",
+    title: "Un piloto acotado para comprobar si ANTEBIC encaja con su empresa.",
+    intro: "Antes de un compromiso mayor, proponemos trabajar durante un periodo limitado sobre una parte concreta de su facturación. Así ambas partes valoran el servicio con su propio caso.",
+    cta: "Solicitar un piloto",
+    ctaSecondary: "Ver la demostración",
+    forWhoTitle: "Para quién tiene sentido",
+    forWho: [
+      "Empresas de mantenimiento industrial, instalaciones eléctricas, frío industrial o servicios técnicos",
+      "Que facturan a grandes empresas a través de portales o procesos de validación",
+      "Con facturas que se retrasan o se rechazan por documentación o referencias",
+      "Con una persona de administración que pueda dedicar tiempo al piloto",
+    ],
+    phasesTitle: "Cómo es el piloto",
+    phases: [
+      { title: "Conversación inicial", text: "Nos cuenta su situación y valoramos juntos si el piloto tiene sentido para su empresa." },
+      { title: "Alcance por escrito", text: "Acordamos qué clientes, qué volumen de facturas, qué duración, qué indicadores y qué condiciones. Todo queda por escrito antes de empezar." },
+      { title: "Puesta en marcha", text: "Firmado el acuerdo de protección de datos, configuramos las reglas documentales de sus clientes y preparamos el panel con su información." },
+      { title: "Operación supervisada", text: "Gestionamos las facturas del alcance: revisamos documentación, registramos incidencias, preparamos correcciones y seguimos la aceptación." },
+      { title: "Revisión conjunta", text: "Analizamos con usted los indicadores acordados y decidimos juntos si continuar, ajustar el alcance o terminar." },
+    ],
+    phasesNote: "La duración, el volumen y las condiciones económicas del piloto se detallan en una propuesta escrita adaptada a cada empresa.",
+    includesTitle: "Qué incluye",
+    includes: [
+      "Análisis del circuito actual de facturación con los clientes del alcance",
+      "Definición de reglas documentales por cliente",
+      "Revisión de la documentación de cada factura antes de su presentación",
+      "Registro y seguimiento de incidencias con responsable y próxima acción",
+      "Seguimiento de la aceptación de las facturas presentadas",
+      "Revisiones periódicas con su equipo y un informe final",
+    ],
+    excludesTitle: "Qué no incluye",
+    excludes: [
+      "Financiación, anticipo o garantía de cobro de facturas",
+      "Contabilidad, asesoría fiscal ni presentación de impuestos",
+      "Reclamación judicial o recobro de deudas",
+      "Envíos automáticos a portales o a sus clientes sin revisión",
+      "Acceso a portales o sistemas sin su autorización expresa por escrito",
+      "Promesas de resultados: los indicadores se miden durante el piloto",
+    ],
+    measureTitle: "Qué medimos",
+    measureText: "Los indicadores se acuerdan al inicio. Algunos habituales:",
+    measure: [
+      "Facturas con documentación incompleta",
+      "Incidencias por tipo y tiempo de resolución",
+      "Tiempo que pasa cada factura en cada estado",
+      "Facturas aceptadas, rechazadas y pendientes",
+    ],
+    measureNote: "No partimos de cifras prometidas: medimos su situación al inicio y su evolución durante el piloto.",
+    faqTitle: "Preguntas frecuentes",
+    faq: [
+      { q: "¿Tiene coste el piloto?", a: "Las condiciones económicas se indican en la propuesta escrita, antes de empezar. Solicitar información no supone ningún compromiso." },
+      { q: "¿Qué pasa con nuestros datos?", a: "Antes de tratar documentación real se firma un contrato de encargado del tratamiento que fija qué datos se usan, con qué medidas de seguridad y durante cuánto tiempo. La demostración pública nunca utiliza datos reales." },
+      { q: "¿Tienen que acceder a nuestros portales?", a: "Solo si usted lo autoriza expresamente y por escrito, y en las condiciones que se acuerden. Ninguna presentación se hace sin su conformidad." },
+      { q: "¿Sustituye a nuestro equipo de administración?", a: "No. Trabajamos con su equipo: nos encargamos del orden y del seguimiento, y las decisiones se toman con ustedes." },
+      { q: "¿Qué ocurre al terminar?", a: "Revisamos juntos los indicadores medidos. Si decide no continuar, le entregamos la información de su caso y los datos se eliminan según lo acordado." },
+    ],
+    teaser: {
+      eyebrow: "Piloto de servicio",
+      title: "Empiece con un piloto acotado.",
+      text: "Trabajamos durante un periodo limitado sobre una parte concreta de su facturación. El alcance, los indicadores y las condiciones se acuerdan por escrito antes de empezar.",
+      bullets: ["Alcance limitado a los clientes que usted elija", "Supervisión humana en cada paso", "Revisión conjunta de resultados al final"],
+      primary: "Solicitar un piloto",
+      secondary: "Cómo es el piloto",
+    },
+  },
+
+  cookies: {
+    eyebrow: "Legal",
+    title: "Política de cookies",
+    updated: "Versión preliminar · pendiente de revisión profesional",
+    sections: [
+      { title: "Cookies en esta web", text: "Esta web no utiliza cookies propias ni de terceros: no hay analítica, publicidad ni redes sociales integradas. Por eso no se muestra un aviso de cookies." },
+      { title: "Almacenamiento local de la demostración", text: "La demostración de ANTEBIC Operations guarda los datos ficticios y sus cambios en el almacenamiento local de su navegador (localStorage), solo para que la demo funcione mientras usted la usa. Esos datos no se envían a ningún servidor. Puede borrarlos con «Restablecer datos de demo» o desde la configuración de su navegador." },
+      { title: "Idioma", text: "El idioma se elige a partir de la configuración de su navegador y de la dirección de la página (/es o /en). No se guarda en ninguna cookie." },
+      { title: "Alojamiento", text: "La web está alojada en Vercel. Como cualquier servidor web, puede registrar datos técnicos de las peticiones (por ejemplo, la dirección IP) por seguridad y funcionamiento, sin instalar cookies en su navegador." },
+      { title: "Cambios", text: "Si en el futuro se incorporan cookies no necesarias, como las de analítica, se pedirá su consentimiento previo y se actualizará esta página." },
     ],
   },
 
@@ -383,6 +518,7 @@ const es = {
     legal: "Legal",
     privacy: "Privacidad",
     legalNotice: "Aviso legal",
+    cookies: "Cookies",
     rights: "Todos los derechos reservados.",
     prototype: "Versión preliminar. La demostración utiliza datos ficticios.",
   },
