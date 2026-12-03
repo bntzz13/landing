@@ -2,6 +2,8 @@
 
 Web corporativa de ANTEBIC y panel de demostración **ANTEBIC Operations**.
 
+Web publicada: **https://antebic.vercel.app**
+
 > **Estado: prototipo.** Primera versión centrada en el frontend. El panel funciona **exclusivamente con datos ficticios** guardados en el navegador del visitante. No hay backend, base de datos, autenticación ni integraciones. No debe usarse con información real. Consulte [`docs/PRODUCTION.md`](docs/PRODUCTION.md) para lo necesario antes de producción.
 
 ---
