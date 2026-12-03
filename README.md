@@ -52,7 +52,7 @@ El formulario envía cada solicitud por correo a través de [Resend](https://res
 - Son variables **de servidor**: nunca con prefijo `NEXT_PUBLIC_`. En Vercel: *Settings → Environment Variables* y volver a desplegar.
 - El correo llega con *Responder a* = correo del visitante. La web no guarda los datos.
 - Sin las tres variables, el formulario valida pero no envía, y la web lo indica (aviso tras enviar y texto de privacidad).
-- El texto de privacidad se genera al compilar: tras añadir o quitar las variables hay que volver a desplegar.
+- El texto de privacidad se genera al compilar: tras añadir o quitar las variables hay que volver a desplegar (o subir cualquier cambio a `main`, que despliega automáticamente).
 
 ## Dependencias
 
